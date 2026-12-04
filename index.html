@@ -1315,7 +1315,7 @@
         </div>
         <div class="hero-proof" aria-label="Project proof points">
           <div class="proof-point"><strong>17 regions</strong><span>Scanned daily</span></div>
-          <div class="proof-point"><strong>252 tests</strong><span>On every push</span></div>
+          <div class="proof-point"><strong>331 tests</strong><span>On every push</span></div>
           <div class="proof-point"><strong>5 certs</strong><span>Azure · AWS · Terraform</span></div>
         </div>
       </div>
@@ -1329,7 +1329,7 @@
   - delivery automation
 
 <span class="key">cloud:</span> [azure, aws]
-<span class="key">iac:</span> [terraform, ansible]
+<span class="key">iac:</span> [terraform, cloudformation, ansible]
 <span class="key">runtime:</span> [docker, kubernetes]
 <span class="key">signals:</span> [prometheus, grafana]
 <span class="key">code:</span> [python, bash]
@@ -1369,16 +1369,17 @@
           <div>
             <span class="project-kicker">Detect · contain · undo</span>
             <h3>CloudTripwire</h3>
-            <p>A Terraform module that installs into your own AWS account. A daily Lambda sweep finds idle resources across every region and prices each one, TTL tags stop test instances when their time is up, and a kill switch reacts to AWS Health leaked-key events by deactivating the key and stopping anything launched in the last hour. AWS only sends those events to us-east-1, so EventBridge forwards them to the home region. It stops things but never deletes them, and every action comes with a one-line undo.</p>
+            <p>An open-source safety net that runs inside your own AWS account, installed with one CloudFormation click or as a Terraform module. A daily Lambda sweep finds idle resources across every region and prices each one, TTL tags stop test instances when their time is up, and a kill switch reacts to AWS Health leaked-key events by deactivating the key and stopping anything launched in the last hour. Twenty minutes later, a one-time EventBridge Scheduler job sends an activity report of every API call the key made, read from CloudTrail. Alerts go to Slack, email and Telegram. It stops things but never deletes them, and every action comes with a one-line undo.</p>
             <div class="tags" aria-label="Technologies used">
-              <span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">DynamoDB</span><span class="tag">IAM</span><span class="tag">Terraform</span><span class="tag">Python</span><span class="tag">GitHub Actions</span>
+              <span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">CloudTrail</span><span class="tag">DynamoDB</span><span class="tag">IAM</span><span class="tag">CloudFormation</span><span class="tag">Terraform</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span>
             </div>
           </div>
           <aside class="project-meta">
             <dl>
               <div><dt>Sweep</dt><dd>17 regions · 6 detectors · priced per month</dd></div>
               <div><dt>Kill switch</dt><dd>Canary key disabled + instance stopped in 19s</dd></div>
-              <div><dt>Tests</dt><dd>252 unit tests · release v0.1.0</dd></div>
+              <div><dt>Install</dt><dd>One click · 8 regions · keyless OIDC releases</dd></div>
+              <div><dt>Tests</dt><dd>331 tests · release v0.2.0</dd></div>
             </dl>
             <a class="project-link" href="https://github.com/dev-95/cloudtripwire" target="_blank" rel="noreferrer">Review repository
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
@@ -1506,8 +1507,8 @@
           <p><strong>Core thread:</strong> provision predictably, keep access controlled, automate the path to deployment, then make the running system understandable.</p>
         </aside>
         <div class="skill-rows">
-          <div class="skill-row"><h3>Cloud &amp; identity</h3><p>Azure, AWS, Entra ID, IAM, RBAC, VNet, CloudWatch</p></div>
-          <div class="skill-row"><h3>Infrastructure</h3><div><p>Terraform, Ansible, Linux / Ubuntu, Bash, PowerShell</p><p class="skill-evidence">Terraform for_each across 3 Azure regions; App Service stack provisioned in one run</p></div></div>
+          <div class="skill-row"><h3>Cloud &amp; identity</h3><div><p>Azure, AWS (Lambda, EventBridge, CloudTrail, EKS), Entra ID, IAM, RBAC, VNet, CloudWatch</p><p class="skill-evidence">Tag-conditioned IAM roles, one per Lambda; CI blocks wildcard or destructive actions</p></div></div>
+          <div class="skill-row"><h3>Infrastructure</h3><div><p>Terraform, CloudFormation, Ansible, Linux / Ubuntu, Bash, PowerShell</p><p class="skill-evidence">Terraform for_each across 3 Azure regions; App Service stack provisioned in one run</p></div></div>
           <div class="skill-row"><h3>Containers</h3><div><p>Docker, Kubernetes, Helm</p><p class="skill-evidence">Flask service containerized and shipped to Docker Hub, tagged by git SHA</p></div></div>
           <div class="skill-row"><h3>Delivery</h3><div><p>GitHub Actions, Azure DevOps, GitLab CI, Jenkins, Argo CD, Flux CD</p><p class="skill-evidence">GitHub Actions pipeline where a failing test blocks the image build</p></div></div>
           <div class="skill-row"><h3>Observability</h3><div><p>Prometheus, Grafana, Splunk, ELK Stack, Dynatrace</p><p class="skill-evidence">Prometheus metrics endpoint, Grafana dashboard, Telegram alert on failed fetches</p></div></div>

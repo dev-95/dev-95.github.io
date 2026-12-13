@@ -93,7 +93,7 @@
     .proof-point + .proof-point { padding-left: 2rem; border-left: 1px solid var(--rule); }
     .proof-point strong { display: block; font: 600 1.375rem/1.2 var(--mono); }
     .proof-point span { display: block; color: var(--muted); font-size: .875rem; }
-    .hero-flow { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    .hero-flow { --pa: var(--accent); margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
     .hero-flow figcaption { font-weight: 600; }
     .hero-flow .flow { margin-top: 1.5rem; font-size: 1rem; }
     .flow-measure { position: relative; width: calc(50% + .5rem); margin-top: 1rem; padding: 1rem 0 0 5px; color: var(--muted); font-size: .9375rem; }
@@ -101,12 +101,14 @@
     .flow-measure strong { color: var(--ink); font: 600 1em var(--mono); }
 
     /* Flow diagram: the one bold element, reused by every project */
-    .flow { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; font-size: .9375rem; line-height: 1.4; }
+    .flow { position: relative; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; font-size: .9375rem; line-height: 1.4; }
     .flow li { position: relative; padding-top: 1.25rem; }
-    .flow li::before { content: ""; position: absolute; top: 4px; left: 10px; right: -1rem; height: 2px; background: var(--accent); transform-origin: left; }
-    .flow li:last-child::before { display: none; }
-    .flow li::after { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; background: var(--ground); }
+    .flow li::before { content: ""; position: absolute; top: 4px; left: 10px; right: -1rem; height: 2px; background: linear-gradient(var(--pa, var(--accent)), var(--pa, var(--accent))) left top / 100% 100% no-repeat var(--rule); }
+    .flow li:last-of-type::before { display: none; }
+    .flow li::after { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; border: 2px solid var(--pa, var(--accent)); border-radius: 50%; background: var(--pa, var(--accent)); }
     .flow li.alert::after { border-color: var(--alert); background: var(--alert); }
+    .flow-label { display: block; }
+    .flow-dot { position: absolute; top: 0; left: 0; z-index: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--pa, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pa, var(--accent)) 25%, transparent); pointer-events: none; }
 
     .trust-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
     .trust-item span { display: block; color: var(--muted); font-size: .875rem; }
@@ -134,6 +136,32 @@
     dd { margin: 0; font-size: .9375rem; font-weight: 500; }
     .project-link { display: inline-flex; align-items: center; gap: .375rem; margin-top: 1rem; font-size: .9375rem; font-weight: 600; }
     .project-link svg { width: 14px; height: 14px; }
+
+    /* Per-project identity: an accent (--pa) and a faint motif masked out of that accent, so it follows the theme */
+    .project { --pa: var(--accent); position: relative; isolation: isolate; }
+    /* Motif lives in the row's bottom-right 40%, scaled to fit, and fades out diagonally toward the text */
+    .project::before { content: ""; position: absolute; right: 0; bottom: 0; z-index: -1; width: 40%; height: 100%; pointer-events: none; background: var(--pa); opacity: .06;
+      -webkit-mask: var(--motif) right bottom / contain no-repeat, linear-gradient(to top left, #000 20%, transparent 75%);
+      -webkit-mask-composite: source-in;
+      mask: var(--motif) right bottom / contain no-repeat, linear-gradient(to top left, #000 20%, transparent 75%);
+      mask-composite: intersect; }
+    [data-theme="light"] .project::before { opacity: .07; }
+    .project[data-motif="tokens"]::before { opacity: .03; }
+    [data-theme="light"] .project[data-motif="tokens"]::before { opacity: .035; }
+    @media (max-width: 699.98px) { .project::before { display: none; } }
+    .project .project-kicker { color: var(--pa); }
+    .project[data-motif="radar"] { --pa: #ff8f80; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='200' cy='200' r='36'/%3E%3Ccircle cx='200' cy='200' r='82'/%3E%3Ccircle cx='200' cy='200' r='128'/%3E%3Ccircle cx='200' cy='200' r='174'/%3E%3Cpath d='M200 14v372M14 200h372'/%3E%3Cpath d='M200 200 330 70' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='292' cy='132' r='7' fill='black'/%3E%3C/svg%3E"); }
+    [data-theme="light"] .project[data-motif="radar"] { --pa: #b93a2b; }
+    .project[data-motif="path"] { --pa: #f2c14e; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 250C190 250 230 70 410 140S650 40 788 58' stroke-width='7' stroke-linecap='round' stroke-dasharray='0 24'/%3E%3Ccircle cx='12' cy='250' r='12' fill='black'/%3E%3Ccircle cx='788' cy='58' r='16'/%3E%3Ccircle cx='788' cy='58' r='6' fill='black'/%3E%3C/svg%3E"); }
+    [data-theme="light"] .project[data-motif="path"] { --pa: #8a5a00; }
+    .project[data-motif="tokens"] { --pa: #b79cff; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 290' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='6' y='20' width='46' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='62' y='20' width='30' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='102' y='20' width='62' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='174' y='20' width='24' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='208' y='20' width='54' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='272' y='20' width='38' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='320' y='20' width='70' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='400' y='20' width='28' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='438' y='20' width='44' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='492' y='20' width='52' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='24' y='64' width='58' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='92' y='64' width='26' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='128' y='64' width='40' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='178' y='64' width='66' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='254' y='64' width='22' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='286' y='64' width='48' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='344' y='64' width='34' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='388' y='64' width='60' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='458' y='64' width='30' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='498' y='64' width='46' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='6' y='108' width='34' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='50' y='108' width='70' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='130' y='108' width='28' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='168' y='108' width='44' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='222' y='108' width='56' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='288' y='108' width='24' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='322' y='108' width='62' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='394' y='108' width='40' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='444' y='108' width='50' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='504' y='108' width='30' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='24' y='152' width='62' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='96' y='152' width='38' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='144' y='152' width='50' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='204' y='152' width='26' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='240' y='152' width='44' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='294' y='152' width='68' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='372' y='152' width='30' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='412' y='152' width='46' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='468' y='152' width='36' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='514' y='152' width='58' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='6' y='196' width='28' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='44' y='196' width='54' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='108' y='196' width='42' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='160' y='196' width='60' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='230' y='196' width='32' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='272' y='196' width='50' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='332' y='196' width='24' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='366' y='196' width='66' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='442' y='196' width='44' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='496' y='196' width='38' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='24' y='240' width='50' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='84' y='240' width='34' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='128' y='240' width='58' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='196' y='240' width='30' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='236' y='240' width='46' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='292' y='240' width='40' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='342' y='240' width='64' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='416' y='240' width='26' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3Crect x='452' y='240' width='52' height='20' rx='4' fill='black' stroke='none' opacity='0.45'/%3E%3Crect x='514' y='240' width='36' height='20' rx='4' fill='black' stroke='none' opacity='1.0'/%3E%3C/svg%3E"); }
+    [data-theme="light"] .project[data-motif="tokens"] { --pa: #6a3dcc; }
+    .project[data-motif="chart"] { --pa: #5fd39a; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 290' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M0 60H600M0 140H600M0 220H600' stroke-width='1' stroke-dasharray='4 8'/%3E%3Cpath d='M0 286H600' stroke-width='2'/%3E%3Cpolyline points='0,222 30,206 60,214 90,190 120,198 150,172 180,180 210,152 240,164 270,140 300,150 330,122 360,134 390,112 420,120 450,96 480,106 510,82 540,92 570,70 600,58' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='600' cy='58' r='9' fill='black'/%3E%3C/svg%3E"); }
+    [data-theme="light"] .project[data-motif="chart"] { --pa: #1b7445; }
+    .project[data-motif="regions"] { --pa: #5cc8f0; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M80 220 250 70 420 200Z' stroke-dasharray='6 8'/%3E%3Ccircle cx='80' cy='220' r='14' fill='black'/%3E%3Ccircle cx='80' cy='220' r='34'/%3E%3Ccircle cx='80' cy='220' r='56' stroke-width='1'/%3E%3Ccircle cx='250' cy='70' r='14' fill='black'/%3E%3Ccircle cx='250' cy='70' r='34'/%3E%3Ccircle cx='250' cy='70' r='56' stroke-width='1'/%3E%3Ccircle cx='420' cy='200' r='14' fill='black'/%3E%3Ccircle cx='420' cy='200' r='34'/%3E%3Ccircle cx='420' cy='200' r='56' stroke-width='1'/%3E%3C/svg%3E"); }
+    [data-theme="light"] .project[data-motif="regions"] { --pa: #0b6890; }
+
+    .read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
     /* Academic work: compact rows, facts beside the text, no diagrams */
     .academic-list { border-bottom: 1px solid var(--rule); }
@@ -175,18 +203,27 @@
     footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
 
     @keyframes cursor-blink { 0%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
-    @keyframes flow-in { from { opacity: 0; translate: 0 4px; } }
-    @keyframes flow-draw { from { transform: scaleX(0); } }
-    @keyframes flow-draw-down { from { transform: scaleY(0); } }
+    @keyframes flow-fill-x { from { background-size: 0% 100%; } }
+    @keyframes flow-fill-y { from { background-size: 100% 0%; } }
+    @keyframes flow-pop { from { opacity: 0; transform: scale(.3); } }
+    @keyframes flow-label-in { from { opacity: 0; translate: 0 6px; } }
 
     /* One orchestrated moment: the hero timeline plays once, after the intro closes */
     @media (prefers-reduced-motion: no-preference) {
-      .hero-flow.animate li { animation: flow-in .4s ease-out var(--d, 0s) both; }
-      .hero-flow.animate li::before { animation: flow-draw .45s ease-in-out calc(var(--d, 0s) + .3s) both; }
-      .hero-flow.animate li:nth-child(2) { --d: .75s; }
-      .hero-flow.animate li:nth-child(3) { --d: 1.5s; }
-      .hero-flow.animate li:nth-child(4) { --d: 2.25s; }
-      .hero-flow.animate .flow-measure { animation: flow-in .4s ease-out 2.9s both; }
+      /* Flow run: nothing is drawn until the dot gets there. The script sets --node-at (pop-in) and --seg-at (line fill) per node. */
+      .flow.pending li::after { opacity: 0; transform: scale(.3); }
+      .flow.pending .flow-label { opacity: 0; translate: 0 6px; }
+      .flow.pending li::before { background-size: 0% 100%; }
+      .flow:is(.pending, .playing) li::before { background-color: transparent; }
+      .flow.playing li::after { animation: flow-pop .3s cubic-bezier(.34, 1.56, .64, 1) var(--node-at, 0s) both; }
+      .flow.playing .flow-label { animation: flow-label-in .3s ease-out var(--node-at, 0s) both; }
+      .flow.playing li::before { animation: flow-fill-x .6s linear var(--seg-at, 0s) both; }
+      .hero-flow .flow-measure { transition: opacity .4s ease-out; }
+      .hero-flow.flow-waiting .flow-measure { opacity: 0; }
+
+      /* Scroll reveal: classes are only added by JS when motion is allowed, so content is never hidden without it */
+      .motion .reveal { opacity: 0; translate: 0 16px; transition: opacity .6s ease-out, translate .6s cubic-bezier(.2, .7, .2, 1); }
+      .motion .reveal.in-view { opacity: 1; translate: none; }
     }
 
     @media (max-width: 920px) {
@@ -214,10 +251,11 @@
       .skill-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
       .flow { grid-auto-flow: row; gap: 0; }
       .flow li { padding: 0 0 1rem 1.5rem; }
-      .flow li:last-child { padding-bottom: 0; }
-      .flow li::before { top: 14px; bottom: -4px; left: 4px; right: auto; width: 2px; height: auto; transform-origin: top; }
+      .flow li:last-of-type { padding-bottom: 0; }
+      .flow li::before { top: 14px; bottom: -4px; left: 4px; right: auto; width: 2px; height: auto; }
       .flow li::after { top: 4px; }
-      .hero-flow.animate li::before { animation-name: flow-draw-down; }
+      .flow.pending li::before { background-size: 100% 0%; }
+      .flow.playing li::before { animation-name: flow-fill-y; }
       .flow-measure { width: auto; padding: .75rem 0 0; }
       .flow-measure::before { display: none; }
       footer { flex-direction: column; gap: .25rem; }
@@ -409,6 +447,7 @@
         </button>
       </div>
     </nav>
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
   </div>
 
   <main id="main">
@@ -430,10 +469,10 @@
       <figure class="hero-flow" id="hero-flow">
         <figcaption>CloudTripwire kill switch</figcaption>
         <ol class="flow">
-          <li class="alert">AWS Health leaked-key event</li>
-          <li>Key deactivated</li>
-          <li>Anything launched in the last hour stopped</li>
-          <li>Activity report from CloudTrail, 20 minutes later</li>
+          <li class="alert"><span class="flow-label">AWS Health leaked-key event</span></li>
+          <li><span class="flow-label">Key deactivated</span></li>
+          <li><span class="flow-label">Anything launched in the last hour stopped</span></li>
+          <li><span class="flow-label">Activity report from CloudTrail, 20 minutes later</span></li>
         </ol>
         <p class="flow-measure">Canary test: key disabled and instance stopped in <strong>19s</strong></p>
       </figure>
@@ -455,7 +494,7 @@
       </div>
 
       <div class="project-list">
-        <article class="project">
+        <article class="project" data-motif="radar">
           <div>
             <span class="project-kicker">Detect · contain · undo</span>
             <h3>CloudTripwire</h3>
@@ -476,14 +515,14 @@
             </a>
           </aside>
           <ol class="flow" aria-label="How it works">
-            <li>Daily Lambda sweep, 17 regions</li>
-            <li>6 detectors find idle resources</li>
-            <li>Each one priced per month</li>
-            <li class="alert">Alerts to Slack, email and Telegram</li>
+            <li><span class="flow-label">Daily Lambda sweep, 17 regions</span></li>
+            <li><span class="flow-label">6 detectors find idle resources</span></li>
+            <li><span class="flow-label">Each one priced per month</span></li>
+            <li class="alert"><span class="flow-label">Alerts to Slack, email and Telegram</span></li>
           </ol>
         </article>
 
-        <article class="project">
+        <article class="project" data-motif="path">
           <div>
             <span class="project-kicker">Onboard · promote · guard</span>
             <h3>Golden Path</h3>
@@ -504,14 +543,14 @@
             </a>
           </aside>
           <ol class="flow" aria-label="How it works">
-            <li>One command and one pull request</li>
-            <li>Argo CD deploys from Git</li>
-            <li>Live in dev in 12 min</li>
-            <li>Reviewed promotion pull requests to stage and prod</li>
+            <li><span class="flow-label">One command and one pull request</span></li>
+            <li><span class="flow-label">Argo CD deploys from Git</span></li>
+            <li><span class="flow-label">Live in dev in 12 min</span></li>
+            <li><span class="flow-label">Reviewed promotion pull requests to stage and prod</span></li>
           </ol>
         </article>
 
-        <article class="project">
+        <article class="project" data-motif="tokens">
           <div>
             <span class="project-kicker">Provision · scale · observe</span>
             <h3>LLM Serving Platform on AWS EKS</h3>
@@ -531,14 +570,14 @@
             </a>
           </aside>
           <ol class="flow" aria-label="How it works">
-            <li>10-minute k6 load test</li>
-            <li>HPA scales 1 to 3 pods</li>
-            <li>Spread across 3 nodes</li>
-            <li>0 of 202 requests failed</li>
+            <li><span class="flow-label">10-minute k6 load test</span></li>
+            <li><span class="flow-label">HPA scales 1 to 3 pods</span></li>
+            <li><span class="flow-label">Spread across 3 nodes</span></li>
+            <li><span class="flow-label">0 of 202 requests failed</span></li>
           </ol>
         </article>
 
-        <article class="project">
+        <article class="project" data-motif="chart">
           <div>
             <span class="project-kicker">Ship · test · observe</span>
             <h3>Multi-Market ETF Tracker</h3>
@@ -558,14 +597,14 @@
             </a>
           </aside>
           <ol class="flow" aria-label="How it works">
-            <li>8 mocked tests</li>
-            <li>Docker build</li>
-            <li>Terraform plan</li>
-            <li>Azure App Service</li>
+            <li><span class="flow-label">8 mocked tests</span></li>
+            <li><span class="flow-label">Docker build</span></li>
+            <li><span class="flow-label">Terraform plan</span></li>
+            <li><span class="flow-label">Azure App Service</span></li>
           </ol>
         </article>
 
-        <article class="project">
+        <article class="project" data-motif="regions">
           <div>
             <span class="project-kicker">Provision · secure · repeat</span>
             <h3>Azure Multi-Region Infrastructure</h3>
@@ -585,10 +624,10 @@
             </a>
           </aside>
           <ol class="flow" aria-label="How it works">
-            <li>One for_each map</li>
-            <li>3 resource groups</li>
-            <li>Networking with subnet-level NSG rules</li>
-            <li>Apache on Ubuntu VMs, provisioned by Bash</li>
+            <li><span class="flow-label">One for_each map</span></li>
+            <li><span class="flow-label">3 resource groups</span></li>
+            <li><span class="flow-label">Networking with subnet-level NSG rules</span></li>
+            <li><span class="flow-label">Apache on Ubuntu VMs, provisioned by Bash</span></li>
           </ol>
         </article>
       </div>
@@ -845,11 +884,90 @@
     })();
 
     (function () {
-      function playHeroFlow() { document.getElementById('hero-flow').classList.add('animate'); }
+      // Reading progress: a 2px bar under the nav, updated at most once per frame.
+      var root = document.documentElement;
+      var bar = document.getElementById('read-progress');
+      var queued = false;
+      function update() {
+        queued = false;
+        var max = root.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      }
+      function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      update();
+    })();
+
+    (function () {
+      var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+      var motion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window;
+      var reveals = [], flows = [];
+      if (motion) {
+        document.documentElement.classList.add('motion');
+        reveals = document.querySelectorAll('main > section:not(#work):not(#academic), #work .section-head, #academic .section-head, .project, .academic');
+        flows = document.querySelectorAll('.flow');
+        each(reveals, function (el) { el.classList.add('reveal'); });
+        each(flows, function (el) { el.classList.add('pending'); });
+        document.getElementById('hero-flow').classList.add('flow-waiting');
+      }
+
+      // Send a dot from the first node to the last: 0.6s of travel per segment, then a 0.3s pause while
+      // the node it reached pops in. Node centres are measured, so the same code runs the horizontal
+      // desktop flow and the vertical mobile one.
+      var SEG = 600, POP = 300;
+      function arriveAt(i) { return i === 0 ? 0 : i * (SEG + POP) - POP; }
+      function play(flow) {
+        var items = flow.querySelectorAll('li');
+        var points = Array.prototype.map.call(items, function (li, i) {
+          li.style.setProperty('--node-at', arriveAt(i) + 'ms');
+          li.style.setProperty('--seg-at', i * (SEG + POP) + 'ms');
+          var node = getComputedStyle(li, '::after');
+          return { x: li.offsetLeft + parseFloat(node.left) + parseFloat(node.width) / 2,
+                   y: li.offsetTop + parseFloat(node.top) + parseFloat(node.height) / 2 };
+        });
+        var figure = flow.closest('.hero-flow');
+        function done() { if (figure) figure.classList.remove('flow-waiting'); }
+        flow.classList.replace('pending', 'playing');
+        var dot = document.createElement('span');
+        dot.className = 'flow-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        flow.appendChild(dot);
+        if (!dot.animate) { dot.remove(); done(); return; }
+        var total = arriveAt(points.length - 1);
+        var frames = [];
+        points.forEach(function (p, i) {
+          var at = { transform: 'translate(' + (p.x - 4) + 'px, ' + (p.y - 4) + 'px)' };
+          frames.push(Object.assign({ offset: arriveAt(i) / total }, at));
+          if (i > 0 && i < points.length - 1) frames.push(Object.assign({ offset: (arriveAt(i) + POP) / total }, at));
+        });
+        var run = dot.animate(frames, { duration: total, easing: 'linear', fill: 'forwards' });
+        run.onfinish = function () { dot.remove(); done(); };
+      }
+
+      function start() {
+        if (!motion) return;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        each(reveals, function (el) { observer.observe(el); });
+        var flowObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            flowObserver.unobserve(entry.target);
+            play(entry.target);
+          });
+        }, { threshold: 0.3 });
+        each(flows, function (el) { flowObserver.observe(el); });
+      }
       if (document.getElementById('linux-intro')) {
-        document.addEventListener('portfolio:ready', playHeroFlow, { once: true });
+        document.addEventListener('portfolio:ready', start, { once: true });
       } else {
-        playHeroFlow();
+        start();
       }
     })();
   </script>

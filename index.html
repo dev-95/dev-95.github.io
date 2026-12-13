@@ -1331,12 +1331,13 @@
 <span class="key">cloud:</span> [azure, aws]
 <span class="key">iac:</span> [terraform, cloudformation, ansible]
 <span class="key">runtime:</span> [docker, kubernetes]
+<span class="key">gitops:</span> [argo cd, helm, kyverno]
 <span class="key">signals:</span> [prometheus, grafana]
 <span class="key">code:</span> [python, bash]
 
 <span class="prompt">$</span> terraform plan
 <span class="dim">Plan:</span> <span class="ok">5 credentials</span> to add,
-      <span class="ok">6 projects</span> to review,
+      <span class="ok">7 projects</span> to review,
       <span class="ok">0 sponsorship</span> required.</pre>
       </aside>
     </header>
@@ -1390,6 +1391,29 @@
         <article class="project">
           <span class="project-number">02</span>
           <div>
+            <span class="project-kicker">Onboard · promote · guard</span>
+            <h3>Golden Path</h3>
+            <p>A small self-service internal developer platform on Kubernetes. An app team runs one command and opens one pull request, and the app is live in dev with safe defaults from a shared Helm chart. Argo CD deploys from Git, stage and prod change only through reviewed promotion pull requests, and a rollback is a git revert. Seven Kyverno policies are checked in CI on every rendered manifest and again at admission in the cluster, and main is protected by a GitHub ruleset whose only bypass is the dev deploy job's key. The first release after protecting main dropped requests while every check was green; a shutdown delay in the shared chart took failed requests from 1,217 to 0 under steady load.</p>
+            <div class="tags" aria-label="Technologies used">
+              <span class="tag">Kubernetes</span><span class="tag">Argo CD</span><span class="tag">GitOps</span><span class="tag">Helm</span><span class="tag">Kyverno</span><span class="tag">GitHub Actions</span><span class="tag">GHCR</span><span class="tag">k3d</span><span class="tag">Python</span><span class="tag">Bash</span>
+            </div>
+          </div>
+          <aside class="project-meta">
+            <dl>
+              <div><dt>Onboard</dt><dd>one command + one PR · live in dev in 12 min</dd></div>
+              <div><dt>Guardrails</dt><dd>7 policies · CI and admission</dd></div>
+              <div><dt>Rollouts</dt><dd>0 failed of 18,703 requests (was 1,217)</dd></div>
+              <div><dt>Release</dt><dd>v0.1.0 · runs locally at $0</dd></div>
+            </dl>
+            <a class="project-link" href="https://github.com/dev-95/golden-path" target="_blank" rel="noreferrer">Review repository
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </aside>
+        </article>
+
+        <article class="project">
+          <span class="project-number">03</span>
+          <div>
             <span class="project-kicker">Provision · scale · observe</span>
             <h3>LLM Serving Platform on AWS EKS</h3>
             <p>Open-source LLM (Qwen2.5-1.5B on llama.cpp) served on Kubernetes with autoscaling and observability, provisioned entirely with Terraform and Helm. A 10-minute k6 load test scaled the HPA from 1 to 3 pods across 3 nodes with 0 failed requests out of 202, peaking at 29.4 tokens/sec cluster-wide (p95 latency 25.13s, CPU-only inference). Prometheus and Grafana tracked tokens/sec, request queueing, pod count, CPU and memory. Stack was fully destroyed afterwards and cleanup verified.</p>
@@ -1410,7 +1434,7 @@
         </article>
 
         <article class="project">
-          <span class="project-number">03</span>
+          <span class="project-number">04</span>
           <div>
             <span class="project-kicker">Ship · test · observe</span>
             <h3>Multi-Market ETF Tracker</h3>
@@ -1432,7 +1456,7 @@
         </article>
 
         <article class="project">
-          <span class="project-number">04</span>
+          <span class="project-number">05</span>
           <div>
             <span class="project-kicker">Provision · secure · repeat</span>
             <h3>Azure Multi-Region Infrastructure</h3>
@@ -1454,7 +1478,7 @@
         </article>
 
         <article class="project">
-          <span class="project-number">05</span>
+          <span class="project-number">06</span>
           <div>
             <span class="project-kicker">Monitor · automate · respond</span>
             <h3>Blue Current Technologies <span class="project-context">(Lambton College WIL Project)</span></h3>
@@ -1474,7 +1498,7 @@
         </article>
 
         <article class="project">
-          <span class="project-number">06</span>
+          <span class="project-number">07</span>
           <div>
             <span class="project-kicker">Harden · operate · learn</span>
             <h3>Hybrid Cloud Banking SaaS</h3>

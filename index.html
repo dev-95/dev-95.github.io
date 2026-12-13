@@ -1337,7 +1337,7 @@
 
 <span class="prompt">$</span> terraform plan
 <span class="dim">Plan:</span> <span class="ok">5 credentials</span> to add,
-      <span class="ok">7 projects</span> to review,
+      <span class="ok">8 projects</span> to review,
       <span class="ok">0 sponsorship</span> required.</pre>
       </aside>
     </header>
@@ -1513,6 +1513,26 @@
               <div><dt>Period</dt><dd>January – April 2025</dd></div>
               <div><dt>Focus</dt><dd>Platform reliability and security</dd></div>
               <div><dt>Result</dt><dd>30+ excessive permissions removed</dd></div>
+            </dl>
+          </aside>
+        </article>
+
+        <article class="project">
+          <span class="project-number">08</span>
+          <div>
+            <span class="project-kicker">Sense · detect · alert</span>
+            <h3>GSM ECG Tele-Alert System</h3>
+            <p>My B.Tech final-year project (4-member team, JNTUK, 2022-23). An AD8232 ECG sensor feeds an Arduino Uno that compares each heart-rate reading against a safe range. When a reading falls outside it, the Arduino sends an SMS alert to the doctor's phone through a SIM900A GSM module using AT commands, and an RF link relays the status to a second monitor. I worked on the embedded C logic and the hardware integration of the sensor, GSM module and a custom regulated 5V power supply. Simulated abnormal readings triggered the SMS alerts, confirmed with serial monitor logs and live ECG plots.</p>
+            <div class="tags" aria-label="Technologies used">
+              <span class="tag">Arduino</span><span class="tag">Embedded C</span><span class="tag">GSM</span><span class="tag">AD8232</span><span class="tag">RF</span><span class="tag">Electronics</span>
+            </div>
+          </div>
+          <aside class="project-meta">
+            <dl>
+              <div><dt>Type</dt><dd>B.Tech capstone · team of 4</dd></div>
+              <div><dt>Alert path</dt><dd>sensor → Arduino → GSM SMS</dd></div>
+              <div><dt>Validated</dt><dd>simulated abnormal readings → SMS sent</dd></div>
+              <div><dt>Year</dt><dd>2022-23</dd></div>
             </dl>
           </aside>
         </article>

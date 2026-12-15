@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="Portfolio of Devesh Chowdary Chalasani, a Cloud and DevOps Engineer working across Azure, AWS, Terraform, containers, CI/CD, and observability." />
-  <meta property="og:title" content="Devesh Chalasani | Cloud &amp; DevOps Engineer" />
+  <meta property="og:title" content="Devesh Chalasani | Cloud, DevOps &amp; SRE Engineer" />
   <meta property="og:description" content="Cloud, DevOps and SRE engineer in Mississauga, Ontario. AWS safety tooling, a self-service Kubernetes platform, and LLM serving on EKS, with the numbers and limits shown." />
   <meta property="og:image" content="https://dev-95.github.io/preview.jpg" />
   <meta property="og:type" content="website" />
@@ -16,18 +16,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <title>Devesh Chalasani | Cloud &amp; DevOps Engineer</title>
+  <title>Devesh Chalasani | Cloud, DevOps &amp; SRE Engineer</title>
   <script>
     // Dark is the default; apply a saved light choice before first paint so there is no flash.
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Devesh Chalasani","alternateName":"Devesh Chowdary Chalasani","jobTitle":"Cloud, DevOps and SRE Engineer","url":"https://dev-95.github.io/","address":{"@type":"PostalAddress","addressLocality":"Mississauga","addressRegion":"ON","addressCountry":"CA"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Lambton College"},{"@type":"CollegeOrUniversity","name":"Gudlavalleru Engineering College"}],"knowsAbout":["AWS","Azure","Terraform","Kubernetes","CI/CD","Observability"],"sameAs":["https://github.com/dev-95","https://linkedin.com/in/devesh-chalasani"]}
   </script>
   <style>
     :root {
       color-scheme: dark;
       --ground: #121417;
       --ink: #e8eaee;
-      --muted: #9aa1ad;
+      --muted: #aab1bc;
       --rule: #2c3037;
+      --surface: #181b20;
+      --surface-hover: #1c2026;
       --accent: #8ca6ff;
       --accent-ink: #0e1530;
       --alert: #e4a04a;
@@ -39,15 +44,17 @@
       color-scheme: light;
       --ground: #f2f3f5;
       --ink: #15181d;
-      --muted: #5b6270;
+      --muted: #4f5664;
       --rule: #d5d8de;
+      --surface: #ffffff;
+      --surface-hover: #ffffff;
       --accent: #2b50d8;
       --accent-ink: #ffffff;
       --alert: #c7791a;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
     body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); overflow-x: hidden; }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3, .hero-subhead { font-family: var(--display); font-weight: 700; text-wrap: balance; }
@@ -63,7 +70,9 @@
     .nav-shell { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(12px); }
     nav, main { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
     nav { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .nav-status { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+    .nav-brand { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; color: var(--ink); text-decoration: none; }
+    .nav-brand strong { font: 700 1.0625rem/1 var(--display); letter-spacing: -.01em; }
+    .nav-status { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8125rem; }
     .status-short { display: none; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
     .nav-links { display: flex; align-items: center; gap: .25rem; }
@@ -78,33 +87,53 @@
     .nav-icon svg { width: 18px; height: 18px; }
 
     /* Hero: name, claim, and one measured result drawn as a timeline */
-    .hero { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+    .hero { position: relative; isolation: isolate; padding: clamp(1.75rem, 3vw, 2.25rem) 0 clamp(2.5rem, 5vw, 4rem); }
+    /* Depth: a soft glow behind the name and a faint dot grid that fades out */
+    .hero::before { content: ""; position: absolute; z-index: -1; inset: -2rem calc(50% - 50vw) 0; pointer-events: none;
+      background: radial-gradient(38rem 22rem at 22% 18%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+                  radial-gradient(circle, color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
+      -webkit-mask: linear-gradient(to bottom, #000 30%, transparent 85%); mask: linear-gradient(to bottom, #000 30%, transparent 85%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+    .hero-side { display: grid; gap: 1.5rem; padding-top: 2.25rem; }
+    .hero-grid h1 { font-size: clamp(2.75rem, 4.6vw, 4rem); white-space: nowrap; }
+
+    /* Terminal card: the old boot intro, now inside the hero and never blocking it */
+    .hero-term { border: 1px solid #36534d; border-radius: 10px; overflow: hidden; background: #081210; color: #dff8f2; box-shadow: 12px 14px 0 rgba(210, 106, 46, .12); }
+    .term-body { min-height: 13.5rem; padding: 1.1rem 1.25rem 1.25rem; font: 500 .875rem/1.75 var(--mono); overflow-wrap: anywhere; }
+    .tl { min-height: 1.75em; }
+    .tl .p { color: #70dccb; }
+    .tl .k { color: #91afa9; }
+    .tl .v { color: #eefcf8; }
+    .tl .ok { color: #93e5a8; }
+    .tl .hi { color: #ffad7e; font-weight: 600; }
+    .tl .note { color: #769c95; }
+    .js-typing .tl.wait { visibility: hidden; }
     .identity { margin-bottom: .75rem; color: var(--muted); font-weight: 500; }
     h1 { font-size: clamp(2.75rem, 6vw, 4.75rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
     .hero-subhead { max-width: 24ch; margin-top: .75rem; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-    .hero-copy { max-width: 60ch; margin-top: 1rem; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); }
+    .hero-copy { max-width: 56ch; margin-top: 1rem; color: var(--muted); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); }
     .hero-copy strong { color: var(--ink); font-weight: 600; }
-    .hero-facts { display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: .5rem 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .75rem 2.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
     .hero-facts li span { display: block; color: var(--muted); font-size: .8125rem; }
     .hero-facts li strong { display: block; font-size: .9375rem; font-weight: 600; }
-    .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
     .button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .625rem 1.125rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: .9375rem; font-weight: 600; text-decoration: none; }
     .button:hover { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
     .button.secondary { background: transparent; color: var(--ink); border-color: var(--rule); }
     .button.secondary:hover { border-color: var(--ink); }
     .contact-icon { flex: none; width: 18px; height: 18px; }
 
-    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); margin-top: 1.75rem; }
-    .proof-point { padding-right: 2rem; }
-    .proof-point + .proof-point { padding-left: 2rem; border-left: 1px solid var(--rule); }
-    .proof-point strong { display: block; font: 600 1.375rem/1.2 var(--mono); }
-    .proof-point span { display: block; color: var(--muted); font-size: .875rem; }
-    .hero-flow { --pa: var(--accent); margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .proof-point { padding-right: 1.25rem; }
+    .proof-point + .proof-point { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+    .proof-point strong { display: block; font: 600 1.1875rem/1.25 var(--mono); white-space: nowrap; }
+    .proof-point span { display: block; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+    .hero-flow { --pa: var(--accent); margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
     .hero-flow figcaption { font-weight: 600; }
     .hero-flow .flow { margin-top: 1.5rem; font-size: 1rem; }
     .flow-measure { position: relative; width: calc(50% + .5rem); margin-top: 1rem; padding: 1rem 0 0 5px; color: var(--muted); font-size: .9375rem; }
     .flow-measure::before { content: ""; position: absolute; top: 0; left: 5px; right: -5px; height: .5rem; border: 1.5px solid var(--muted); border-top: 0; }
-    .flow-measure strong { color: var(--ink); font: 600 1em var(--mono); }
+    .flow-measure strong { color: var(--ink); font: 600 1em var(--mono); white-space: nowrap; }
 
     /* Flow diagram: the one bold element, reused by every project */
     .flow { position: relative; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; font-size: .9375rem; line-height: 1.4; }
@@ -117,21 +146,32 @@
     .flow-dot { position: absolute; top: 0; left: 0; z-index: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--pa, var(--accent)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pa, var(--accent)) 25%, transparent); pointer-events: none; }
 
 
-    section { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+    section { padding: clamp(3.5rem, 6vw, 5rem) 0; }
     .section-head { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
     .section-index { padding-top: .6rem; color: var(--muted); font-weight: 500; }
     .section-head h2 { max-width: 22ch; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; }
     .section-head p { max-width: 62ch; margin-top: 1rem; color: var(--muted); }
 
-    .project-list { border-bottom: 1px solid var(--rule); }
-    .project { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr); column-gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--rule); }
+    .project-list, .academic-list { display: grid; gap: 1.25rem; }
+    .project, .academic { border: 1px solid var(--rule); border-left: 3px solid var(--pa, var(--accent)); border-radius: 12px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+    .project:hover, .academic:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: color-mix(in srgb, var(--pa, var(--accent)) 45%, var(--rule)); border-left-color: var(--pa, var(--accent)); }
+    [data-theme="light"] .project, [data-theme="light"] .academic { box-shadow: 0 1px 2px rgba(20, 24, 32, .05); }
+    .project { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.25rem); overflow: hidden; }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .6rem; }
+    .date-chip { display: inline-block; padding: .2rem .6rem; border: 1px solid color-mix(in srgb, var(--pa, var(--accent)) 55%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--pa, var(--accent)) 14%, transparent); color: var(--ink); font: 600 .8125rem/1.3 var(--mono); white-space: nowrap; }
+    .shot { grid-column: 1 / -1; margin: 1.75rem 0 0; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #0d0f12; }
+    .shot figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+    .shot figcaption strong { color: var(--ink); font-weight: 600; }
+    .shot .on-light, [data-theme="light"] .shot .on-dark { display: none; }
+    [data-theme="light"] .shot .on-light { display: block; }
     .project-meta { grid-column: 2; grid-row: 1; align-self: start; }
     .project .flow { grid-column: 1 / -1; }
-    .project-kicker { display: block; margin-bottom: .5rem; color: var(--accent); font-size: .9375rem; font-weight: 600; }
+    .project-kicker { color: var(--accent); font-size: .9375rem; font-weight: 600; }
     .project h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
     .project p { max-width: 68ch; margin: 1rem 0 1.25rem; }
     .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
-    .tag { padding: .15rem .5rem; border: 1px solid color-mix(in srgb, var(--muted) 45%, var(--rule)); border-radius: 4px; color: color-mix(in srgb, var(--ink) 82%, var(--muted)); font-size: .8125rem; }
+    .tag { padding: .15rem .5rem; border: 1px solid color-mix(in srgb, var(--muted) 60%, var(--rule)); border-radius: 4px; color: color-mix(in srgb, var(--ink) 90%, var(--muted)); font-size: .8125rem; }
     .project-meta dl { margin: 0; }
     .project-meta dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; padding: .625rem 0; border-top: 1px solid var(--rule); }
     .project-meta dl > div:first-child { padding-top: 0; border-top: 0; }
@@ -139,18 +179,17 @@
     dd { margin: 0; font-size: .9375rem; font-weight: 500; }
     .project-link { display: inline-flex; align-items: center; gap: .375rem; margin-top: 1rem; font-size: .9375rem; font-weight: 600; }
     .project-link svg { width: 14px; height: 14px; }
-    .project-date { margin-left: .5rem; padding-left: .6rem; border-left: 1px solid var(--rule); color: var(--muted); font-weight: 500; }
     .project-meta dl > div.limit dd { font-weight: 400; color: color-mix(in srgb, var(--ink) 85%, var(--muted)); }
     .process-note { max-width: 72ch; margin-bottom: clamp(1.5rem, 3vw, 2rem); padding: .9rem 1.1rem; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--rule) 35%, transparent); border-radius: 0 6px 6px 0; }
     .process-note strong { font-weight: 600; }
-    .earlier-work { max-width: 80ch; margin-top: 1.75rem; color: var(--muted); font-size: .9375rem; }
+    .earlier-work { max-width: 80ch; margin-top: 1.5rem; color: var(--muted); font-size: .9375rem; }
     .earlier-work strong { color: var(--ink); font-weight: 600; }
     .edu-note { padding: 1rem 0; color: var(--muted); font-size: .9375rem; border-bottom: 1px solid var(--rule); }
 
     /* Per-project identity: an accent (--pa) and a faint motif masked out of that accent, so it follows the theme */
     .project { --pa: var(--accent); position: relative; isolation: isolate; }
     /* Motif lives in the row's bottom-right 40%, scaled to fit, and fades out diagonally toward the text */
-    .project::before { content: ""; position: absolute; right: 0; bottom: 0; z-index: -1; width: 40%; height: 100%; pointer-events: none; background: var(--pa); opacity: .06;
+    .project::before { content: ""; position: absolute; right: 0; bottom: 0; z-index: 0; width: 40%; height: 100%; pointer-events: none; background: var(--pa); opacity: .06;
       -webkit-mask: var(--motif) right bottom / contain no-repeat, linear-gradient(to top left, #000 20%, transparent 75%);
       -webkit-mask-composite: source-in;
       mask: var(--motif) right bottom / contain no-repeat, linear-gradient(to top left, #000 20%, transparent 75%);
@@ -174,8 +213,8 @@
     .read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
     /* Experience: compact rows, facts beside the text, no diagrams */
-    .academic-list { border-bottom: 1px solid var(--rule); }
-    .academic { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr); grid-template-areas: "title facts" "context facts" "summary facts" "tags facts"; grid-template-rows: auto auto auto 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); padding: 1.75rem 0; border-top: 1px solid var(--rule); }
+    .academic { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr); grid-template-areas: "top facts" "title facts" "context facts" "summary facts" "tags facts"; grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+    .academic .card-top { grid-area: top; }
     .academic h3 { grid-area: title; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.015em; }
     .academic-context { grid-area: context; margin-top: .2rem; color: var(--muted); font-size: .9375rem; }
     .academic-context strong { color: var(--ink); font-weight: 600; }
@@ -213,6 +252,7 @@
     .contact > .contact-note { margin-top: 1.5rem; font-size: .875rem; }
 
     footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+    .skill-also { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
 
     @keyframes cursor-blink { 0%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
     @keyframes flow-fill-x { from { background-size: 0% 100%; } }
@@ -220,7 +260,7 @@
     @keyframes flow-pop { from { opacity: 0; transform: scale(.3); } }
     @keyframes flow-label-in { from { opacity: 0; translate: 0 6px; } }
 
-    /* One orchestrated moment: the hero timeline plays once, after the intro closes */
+    /* Flow timelines play once, when they scroll into view */
     @media (prefers-reduced-motion: no-preference) {
       /* Flow run: nothing is drawn until the dot gets there. The script sets --node-at (pop-in) and --seg-at (line fill) per node. */
       .flow.pending li::after { opacity: 0; transform: scale(.3); }
@@ -229,17 +269,20 @@
       .flow:is(.pending, .playing) li::before { background-color: transparent; }
       .flow.playing li::after { animation: flow-pop .3s cubic-bezier(.34, 1.56, .64, 1) var(--node-at, 0s) both; }
       .flow.playing .flow-label { animation: flow-label-in .3s ease-out var(--node-at, 0s) both; }
-      .flow.playing li::before { animation: flow-fill-x .6s linear var(--seg-at, 0s) both; }
+      .flow.playing li::before { animation: flow-fill-x .38s linear var(--seg-at, 0s) both; }
       .hero-flow .flow-measure { transition: opacity .4s ease-out; }
       .hero-flow.flow-waiting .flow-measure { opacity: 0; }
 
       /* Scroll reveal: classes are only added by JS when motion is allowed, so content is never hidden without it */
       .motion .reveal { opacity: 0; translate: 0 16px; transition: opacity .6s ease-out, translate .6s cubic-bezier(.2, .7, .2, 1); }
       .motion .reveal.in-view { opacity: 1; translate: none; }
+      .motion .reveal:is(.project, .academic) { transition: opacity .6s ease-out, translate .6s cubic-bezier(.2, .7, .2, 1), transform .2s ease, border-color .2s ease, background-color .2s ease; }
     }
 
     @media (max-width: 1000px) {
-      .hero-facts { grid-template-columns: repeat(2, minmax(0, max-content)); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-side { padding-top: 0; max-width: 36rem; }
+      .hero-grid h1 { white-space: normal; }
     }
 
     @media (max-width: 920px) {
@@ -249,22 +292,23 @@
       .skills-note { position: static; }
       .section-head { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
       .section-index { padding-top: 0; }
-      .academic { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "context" "summary" "facts" "tags"; grid-template-rows: none; }
+      .academic { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "title" "context" "summary" "facts" "tags"; grid-template-rows: none; }
       .academic .project-meta { max-width: 36rem; margin-bottom: 1rem; }
     }
 
     @media (max-width: 680px) {
-      .status-long { display: none; }
-      .status-short { display: inline; }
-      .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-status { display: none; }
       .proof-point { padding-right: .75rem; }
       .proof-point + .proof-point { padding-left: .75rem; }
+      .term-body { min-height: 0; font-size: .78rem; padding: 1rem; }
+      .hero-term { box-shadow: 8px 9px 0 rgba(210, 106, 46, .16); }
       .proof-point strong { font-size: clamp(.9375rem, 4.2vw, 1.25rem); }
       nav { gap: .5rem; }
       .nav-links a { padding: .4rem .45rem; }
       .nav-links a.nav-text:not(.keep-mobile) { display: none; }
       .nav-links a.nav-icon { width: 38px; height: 38px; }
       .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+      .project, .academic { padding: 1.25rem 1.1rem; }
       .hero-facts li strong { font-size: .875rem; line-height: 1.4; }
       .skill-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
       .flow { grid-auto-flow: row; gap: 0; }
@@ -281,7 +325,7 @@
 
     @media (max-width: 380px) {
       nav { gap: .25rem; }
-      .nav-status { gap: .375rem; font-size: .8125rem; }
+      .nav-brand strong { font-size: 1rem; }
       .nav-links { gap: 0; }
       .nav-links a { padding: .4rem .3rem; font-size: .875rem; }
       .theme-toggle, .nav-links a.nav-icon { width: 36px; height: 36px; margin-left: .125rem; }
@@ -291,115 +335,6 @@
       html { scroll-behavior: auto; }
     }
 
-    /* Linux-first opening sequence */
-    body.intro-active { overflow: hidden; }
-    .linux-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      min-height: 100svh;
-      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-      background: #050c0b;
-      color: #dff8f2;
-      transition: opacity .52s ease, visibility .52s ease;
-    }
-    .linux-intro::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .15;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(112, 220, 203, .18) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(112, 220, 203, .18) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: linear-gradient(to bottom, #000, transparent 88%);
-    }
-    .linux-intro.is-exiting { opacity: 0; visibility: hidden; pointer-events: none; }
-    .linux-shell {
-      position: relative;
-      width: min(900px, 100%);
-      border: 1px solid #36534d;
-      background: #081210;
-      box-shadow: 18px 20px 0 rgba(210, 106, 46, .18);
-    }
-    .linux-topbar {
-      display: flex;
-      align-items: center;
-      min-height: 46px;
-      gap: .45rem;
-      padding: .7rem .85rem;
-      border-bottom: 1px solid #29443f;
-      background: #0d1b19;
-    }
-    .linux-topbar i { width: 10px; height: 10px; border-radius: 50%; background: #48645f; }
-    .linux-topbar i:first-child { background: #d26a2e; }
-    .linux-window-title {
-      margin-left: .45rem;
-      color: #91afa9;
-      font: 500 .68rem/1 "IBM Plex Mono", monospace;
-    }
-    .intro-hint {
-      margin: -.65rem 0 1.35rem;
-      color: #769c95;
-      font: 500 .7rem/1.5 "IBM Plex Mono", monospace;
-    }
-    .intro-hint::before { content: "# "; color: #70dccb; }
-    .intro-hint kbd {
-      padding: .12rem .34rem;
-      border: 1px solid #41665f;
-      border-radius: 2px;
-      background: #0d1b19;
-      color: #dff8f2;
-      font: inherit;
-    }
-    .linux-terminal {
-      min-height: clamp(340px, 58svh, 500px);
-      display: flex;
-      flex-direction: column;
-      padding: clamp(1.15rem, 4vw, 2.4rem);
-    }
-    .linux-system {
-      margin: 0 0 1.45rem;
-      color: #769c95;
-      font: 500 .68rem/1.5 "IBM Plex Mono", monospace;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .boot-output {
-      flex: 1;
-      min-height: 220px;
-      font: 500 clamp(.78rem, 1.8vw, 1rem)/1.72 "IBM Plex Mono", monospace;
-      overflow-wrap: anywhere;
-    }
-    .boot-line { min-height: 1.72em; }
-    .boot-prompt { color: #70dccb; }
-    .boot-command { color: #eefcf8; }
-    .boot-greeting { color: #ffad7e; font-weight: 600; }
-    .boot-success { color: #93e5a8; }
-    .typing-cursor {
-      display: inline-block;
-      width: .62em;
-      height: 1.05em;
-      margin-left: .2em;
-      vertical-align: -.16em;
-      background: #70dccb;
-      animation: cursor-blink 1.05s steps(1, end) infinite;
-    }
-    .boot-footer {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1.3rem;
-      color: #769c95;
-      font: 500 .67rem/1.2 "IBM Plex Mono", monospace;
-      text-transform: uppercase;
-      letter-spacing: .07em;
-    }
-    .boot-track { flex: 1; height: 3px; background: #213a35; overflow: hidden; }
-    .boot-progress { display: block; width: 0; height: 100%; background: #d26a2e; transition: width .28s ease; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -411,57 +346,244 @@
       white-space: nowrap;
       border: 0;
     }
+    .linux-topbar { display: flex; align-items: center; min-height: 40px; gap: .45rem; padding: .6rem .85rem; border-bottom: 1px solid #29443f; background: #0d1b19; }
+    .linux-topbar i { width: 10px; height: 10px; border-radius: 50%; background: #48645f; }
+    .linux-topbar i:first-child { background: #d26a2e; }
+    .linux-window-title { margin-left: .45rem; color: #91afa9; font: 500 .72rem/1 var(--mono); }
+    .typing-cursor { display: inline-block; width: .62em; height: 1.05em; margin-left: .2em; vertical-align: -.16em; background: #70dccb; animation: cursor-blink 1.05s steps(1, end) infinite; }
+    @media (prefers-reduced-motion: reduce) { .typing-cursor { animation: none; } }
 
-    @media (max-width: 680px) {
-      .linux-shell { box-shadow: 8px 9px 0 rgba(210, 106, 46, .18); }
-      .linux-terminal { min-height: min(520px, calc(100svh - 80px)); padding: 1.1rem; }
-      .linux-system { margin-bottom: 1rem; }
-      .boot-output { font-size: .75rem; line-height: 1.65; min-height: 250px; }
-      .boot-line { min-height: 1.65em; }
-      .boot-footer { align-items: flex-start; flex-direction: column; gap: .65rem; }
-      .boot-track { width: 100%; flex: none; }
-    }
+    /* Variant B: a faded crop of each project's own screenshot replaces the corner motif */
+    .project::before { width: 50%; height: 60%; opacity: .14; background: var(--shot) right bottom / cover no-repeat;
+      -webkit-mask: linear-gradient(to top left, #000 10%, transparent 70%); mask: linear-gradient(to top left, #000 10%, transparent 70%); }
+    [data-theme="light"] .project::before, [data-theme="light"] .project[data-motif="tokens"]::before { opacity: .12; }
+    .project[data-motif="radar"] { --shot: url("img/cloudtripwire-killswitch-email.webp"); }
+    .project[data-motif="path"] { --shot: url("img/golden-path-argocd.webp"); }
+    .project[data-motif="tokens"] { --shot: url("img/eks-grafana.webp"); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .linux-intro { transition: none; }
-      .typing-cursor { animation: none; }
-      .boot-progress { transition: none; }
+    /* Proof as a thumbnail in the facts column; click to enlarge */
+    .project-meta .shot { margin: 1.25rem 0 0; }
+    .shot-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; }
+    .shot-open img { transition: transform .2s ease, box-shadow .2s ease; }
+    .shot-open:hover img { box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+    [data-theme="light"] .shot .shot-open:has(.on-dark), .shot .shot-open:has(.on-light) { display: none; }
+    [data-theme="light"] .shot .shot-open:has(.on-light) { display: block; }
+    .shot figcaption { font-size: .8125rem; line-height: 1.45; }
+    .shot figcaption::after { content: " Click to enlarge."; color: var(--muted); }
+    @media (hover: none) { .shot figcaption::after { content: " Tap to enlarge."; } }
+    .lightbox { width: min(1400px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--ground); color: var(--ink); }
+    .lightbox::backdrop { background: rgba(5, 7, 10, .8); }
+    .lightbox img { display: block; width: 100%; height: auto; max-height: calc(92vh - 3.5rem); object-fit: contain; }
+    .lightbox p { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; color: var(--muted); font-size: .875rem; }
+    .lightbox button { flex: none; padding: .25rem .75rem; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; }
+
+    /* Balance: limits and the step timeline live under the text, beside the facts and the proof thumbnail */
+    .project > div:first-child { display: flex; flex-direction: column; }
+    .limit-note { max-width: 68ch; margin: 1.25rem 0 0 !important; padding: .75rem 1rem; border: 1px solid color-mix(in srgb, var(--pa) 35%, var(--rule)); border-radius: 8px; background: color-mix(in srgb, var(--pa) 7%, transparent); font-size: .9375rem; }
+    .limit-note strong { color: var(--pa); font-weight: 600; }
+    .project > div:first-child .flow { margin-top: auto; }
+    .limit-note { margin-bottom: 2rem !important; }
+
+    /* Section headings: the section name is the heading, one size for every section */
+    .section-head { display: block; margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+    .section-head h2 { max-width: none; font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.1; letter-spacing: -.025em; }
+    .section-head h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: .6rem; border-radius: 2px; background: var(--accent); }
+    .contact h2 { max-width: 22ch; font-size: clamp(2rem, 4vw, 3rem); }
+    .academic-context strong { font-size: 1rem; }
+
+    /* Full-width sheets: every section spans the screen, content stays centred, same texture as the hero */
+    :root { --content: 1200px; }
+    nav, main { width: min(var(--content), calc(100% - 2rem)); }
+    main > section, .hero { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding-left: max(1rem, calc((100vw - var(--content)) / 2)); padding-right: max(1rem, calc((100vw - var(--content)) / 2)); }
+    main > section { margin-top: 0; padding-top: clamp(3rem, 5vw, 4.5rem); padding-bottom: clamp(3.5rem, 6vw, 5rem);
+      border-top: 1px solid color-mix(in srgb, var(--accent) 32%, var(--rule)); border-radius: 32px 32px 0 0;
+      background:
+        radial-gradient(40rem 18rem at 15% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+        radial-gradient(circle, color-mix(in srgb, var(--muted) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        var(--ground);
+      box-shadow: 0 -28px 50px -24px rgba(0, 0, 0, .8); }
+    [data-theme="light"] main > section { box-shadow: 0 -20px 40px -22px rgba(20, 24, 32, .25); }
+    .hero { background: var(--ground); }
+    .hero::before { inset: -2rem 0 0; }
+    main > section:nth-of-type(even) { background:
+        radial-gradient(40rem 18rem at 85% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+        radial-gradient(circle, color-mix(in srgb, var(--muted) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        var(--ground); }
+    @media (max-width: 680px) { main > section { border-radius: 20px 20px 0 0; } }
+    main > section { scroll-margin-top: 56px; }
+    main > section.contact { border-top: 1px solid color-mix(in srgb, var(--accent) 32%, var(--rule)); }
+
+    /* Stack effect (JS adds .stack): each layer sticks when its bottom reaches the screen, and the next one slides over it */
+    .stack .hero, .stack main > section { position: sticky; transform-origin: 50% 0; will-change: transform; }
+    .stack .layer-shade { position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; background: #000; opacity: 0; }
+
+    /* Slide transitions: each section's content flies in when the section arrives */
+    .slides main > section .slide-in { opacity: 0; transform: translate3d(0, 72px, 0) scale(.93); transition: opacity .7s ease-out, transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 110ms + 120ms); }
+    .slides main > section h2.slide-in { transform: translate3d(-110px, 0, 0); transition-delay: 0s; }
+    .slides main > section.entered .slide-in { opacity: 1; transform: none; }
+    .slides .section-head h2::after { width: 0; transition: width .8s cubic-bezier(.16, 1, .3, 1) .45s; }
+    .slides main > section.entered .section-head h2::after { width: 2.5rem; }
+    main > section { padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+
+    /* Every slide fills the screen, so no half-covered slide shows above a short one */
+    @media (min-width: 681px) {
+      .stack main > section { min-height: calc(100vh - 56px); display: flex; flex-direction: column; justify-content: center; }
+      .stack main > section#work { justify-content: flex-start; }
+      .stack main > section.contact { justify-content: space-between; padding-bottom: 0; }
+      .stack .contact-body { margin-block: auto; }
     }
+    .sub-head { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+    .contact footer { margin-top: 3rem; }
+    /* Working stack: note on top, capability cards in two columns */
+    .skills-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .skills-note { position: static; max-width: 60ch; }
+    .skill-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; border-top: 0; }
+    .skill-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+    .skill-row h3 { color: var(--accent); font-size: .95rem; }
+    @media (max-width: 760px) { .skill-rows { grid-template-columns: minmax(0, 1fr); } }
+    /* Project deck: each card sticks and the next one slides up over it */
+    .deck .project { position: sticky; transform-origin: 50% 0; }
+
+
+    /* ===== Look: engineering-notebook style (light graph paper, black ink, one green, mono labels, square corners) ===== */
+    :root { --ground: #0f1110; --ink: #ecece8; --muted: #a0a5a1; --rule: #2b2f2c; --surface: #151816; --surface-hover: #181c19; --accent: #3ecf8e; --accent-ink: #0b1510; --alert: #e0a040; --grid: rgba(255,255,255,.035); --chip: #1b201d;
+      --display: "Schibsted Grotesk", system-ui, sans-serif; }
+    :root[data-theme="light"] { --ground: #f4f3ef; --ink: #141514; --muted: #595e5a; --rule: #d8d7d0; --surface: #ffffff; --surface-hover: #ffffff; --accent: #0b7a53; --accent-ink: #ffffff; --alert: #b86a10; --grid: rgba(20,21,20,.05); --chip: #e6f6ee; }
+    body { background-color: var(--ground); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 32px 32px; }
+    .hero::before, .project::before { display: none !important; }
+    .hero, main > section, main > section:nth-of-type(even) { background: transparent; border-radius: 0; box-shadow: none; border-top: 0; }
+    main > section.contact { border-top: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; }
+    h1 { font-weight: 800; }
+    .project[data-motif] { --pa: var(--accent); }
+    .project .project-kicker, .project-kicker { color: var(--muted); font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+
+    /* Nav */
+    .nav-shell { background: color-mix(in srgb, var(--ground) 92%, transparent); }
+    .nav-links a:not(.nav-icon) { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); border-radius: 0; }
+    .nav-links a:not(.nav-icon):hover { color: var(--ink); }
+    .nav-status { padding: .2rem .6rem; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font: 600 .6875rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .theme-toggle, .nav-links a.nav-icon { border-radius: 0; }
+
+    /* Section label rows: 01 / NAME ———— TAG */
+    .sec-label { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.25rem; color: var(--ink); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .14em; }
+    .sec-label span { color: var(--accent); }
+    .sec-label i { flex: 1; height: 1px; background: var(--rule); }
+    .sec-label em { color: var(--muted); font-style: normal; font-weight: 500; }
+    .section-head { display: block; }
+    .section-head h2::after { display: none; }
+    .section-head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+
+    /* Hero */
+    .identity { color: var(--accent); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .14em; }
+    .identity::before { content: "// "; }
+    .hero-facts li span, dt, .credential .issuer, .edu-item span, .proof-point span, .rail-date { font-family: var(--mono); font-size: .6875rem; text-transform: uppercase; letter-spacing: .1em; }
+    .button { border-radius: 0; background: var(--ink); border-color: var(--ink); color: var(--ground); }
+    .button:hover { background: color-mix(in srgb, var(--ink) 85%, var(--ground)); }
+    .button.secondary { border-radius: 0; background: transparent; color: var(--ink); border-color: var(--ink); }
+    .hero-term { border-radius: 0; box-shadow: none; position: relative; }
+    .hero-term::after, .project::after, .academic::after { content: ""; position: absolute; inset: -6px; pointer-events: none;
+      background: linear-gradient(var(--ink), var(--ink)) top left / 14px 1.5px, linear-gradient(var(--ink), var(--ink)) top left / 1.5px 14px,
+                  linear-gradient(var(--ink), var(--ink)) top right / 14px 1.5px, linear-gradient(var(--ink), var(--ink)) top right / 1.5px 14px,
+                  linear-gradient(var(--ink), var(--ink)) bottom left / 14px 1.5px, linear-gradient(var(--ink), var(--ink)) bottom left / 1.5px 14px,
+                  linear-gradient(var(--ink), var(--ink)) bottom right / 14px 1.5px, linear-gradient(var(--ink), var(--ink)) bottom right / 1.5px 14px;
+      background-repeat: no-repeat; opacity: .55; }
+    .proof-point strong { color: var(--ink); }
+
+    /* Tool strip */
+    .tool-strip { display: flex; overflow: hidden; margin-top: clamp(2rem, 4vw, 2.75rem); border: 1px solid var(--rule); background: var(--surface); -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .tool-strip ul { display: flex; flex: none; gap: 2.25rem; margin: 0; padding: .7rem 1.125rem; list-style: none; animation: tool-roll 40s linear infinite; }
+    .tool-strip li { display: flex; align-items: center; gap: 2.25rem; color: var(--muted); font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+    .tool-strip li::after { content: ""; width: 6px; height: 6px; background: var(--accent); }
+    @keyframes tool-roll { to { transform: translateX(-100%); } }
+    @media (prefers-reduced-motion: reduce) { .tool-strip ul { animation: none; } .tool-strip ul + ul { display: none; } .tool-strip { flex-wrap: wrap; } }
+
+    /* Cards: white, square, thin border, corner brackets, ghost index number */
+    .project-list { counter-reset: proj; }
+    .project, .academic { position: relative; border: 1px solid var(--rule); border-left: 1px solid var(--rule); border-radius: 0; background: var(--surface); box-shadow: none !important; overflow: visible; }
+    .project:hover, .academic:hover { transform: none; border-color: color-mix(in srgb, var(--ink) 35%, var(--rule)); border-left-color: color-mix(in srgb, var(--ink) 35%, var(--rule)); background: var(--surface); }
+    .project { counter-increment: proj; }
+    .project .card-top::after { display: none; content: "0" counter(proj); position: absolute; top: .75rem; right: 1.25rem; color: color-mix(in srgb, var(--ink) 9%, transparent); font: 800 4rem/1 var(--display); letter-spacing: -.04em; pointer-events: none; }
+    .date-chip { padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .date-chip::after { content: " /"; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
+    .tag { padding: .2rem .5rem; border: 1px solid var(--rule); border-radius: 0; background: transparent; color: var(--muted); font: 500 .75rem var(--mono); }
+    .limit-note { border-radius: 0 !important; background: var(--ground) !important; border: 1px solid var(--rule) !important; border-left: 2px solid var(--alert) !important; }
+    .limit-note strong { color: var(--alert) !important; }
+    .shot img, .shot-open { border-radius: 0; }
+    .project-link { font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+
+    /* Stack, credentials, contact */
+    .skill-row { border-radius: 0; background: var(--surface); }
+    .skill-row h3 { color: var(--accent); font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .credential { border-top: 1px solid var(--ink); }
+    .credential .verify, .edu-note a { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+    .contact h2 { letter-spacing: -.04em; }
+    .read-progress { background: var(--accent); }
+
+    /* Live touches */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .brand-mark { font: 600 1rem var(--mono) !important; letter-spacing: .04em !important; }
+    .brand-mark span { color: var(--accent); }
+    .accent-name { color: var(--accent); }
+    .role-line { display: flex; align-items: center; min-height: 1.6em; margin-top: .5rem; color: var(--accent); font: 600 .9375rem var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .role-caret { width: .55em; height: 1.1em; margin-left: .15em; background: var(--accent); animation: cursor-blink 1s steps(1) infinite; }
+    .sys-strip { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+    .sys-inner { display: flex; justify-content: space-between; gap: 1rem; width: min(var(--content, 1200px), calc(100% - 2rem)); margin: 0 auto; padding: .45rem 0; color: var(--muted); font: 500 .6875rem var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .sys-steps b { font-weight: 500; transition: color .3s; }
+    .sys-steps b.on { color: var(--accent); font-weight: 700; }
+    .sys-live { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+    .sys-live time { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: live-pulse 2s ease-in-out infinite; }
+    @keyframes live-pulse { 50% { opacity: .35; } }
+    @media (max-width: 680px) { .sys-steps { display: none; } .sys-inner { justify-content: flex-end; } }
+
+    /* Own identity on top of the notebook feel */
+    :root { --accent: #4fd1c5; --date: #f0a46a; }
+    :root[data-theme="light"] { --accent: #0f6f68; --date: #b5571d; --chip: #e3f3f1; }
+    .sec-label { text-transform: none; letter-spacing: .04em; font-size: .8125rem; }
+    .sec-label em { text-transform: uppercase; letter-spacing: .12em; font-size: .6875rem; }
+    .identity::before { content: "$ whoami  "; color: var(--muted); }
+    .date-chip { color: var(--date); }
+    .project::after, .academic::after { display: none; }
+    .project, .academic { border-top: 2px solid var(--accent); }
+    .sys-steps b { margin-right: 1.1rem; }
+    .sys-steps b:not(:last-child)::after { content: "·"; margin-left: 1.1rem; color: var(--rule); font-weight: 400; }
+    body { background-size: 24px 24px; }
+
+    body { background-image: linear-gradient(var(--grid) 1px, transparent 1px); background-size: 100% 28px; }
+    .hero-term::after { display: none; }
+    .hero-term { border: 1px solid var(--rule); border-top: 2px solid var(--accent); }
+    .brand-mark { text-transform: none; }
+    .brand-caret { display: inline-block; width: .5em; height: 1em; margin-left: .2em; vertical-align: -.12em; background: var(--accent); animation: cursor-blink 1s steps(1) infinite; }
+
+    .hero-certs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .hero-certs li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--accent); font: 600 .6875rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .hero-certs li::before { content: "✓"; }
+    .hero-facts { grid-template-columns: repeat(2, minmax(0, max-content)); }
+    .sys-steps { display: inline-flex; align-items: center; gap: .4rem; }
+    .step-text { color: var(--accent); font-weight: 700; }
+    .sys-steps .role-caret { height: 1em; }
+
+    .hero-flow.in-card { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    .hero-flow.in-card .flow { margin-top: 1rem; font-size: .875rem; }
+    .hero-flow.in-card figcaption { font: 600 .6875rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    @media (min-width: 1001px) { .project-meta { margin-top: var(--meta-offset, 4.5rem); } .academic .project-meta { margin-top: 5.5rem; } }
   </style>
-  <noscript><style>.linux-intro { display: none !important; }</style></noscript>
 </head>
-<body class="intro-active">
-  <div class="linux-intro" id="linux-intro" role="region" aria-label="Linux terminal introduction">
-    <div class="linux-shell">
-      <div class="linux-topbar">
-        <i></i><i></i><i></i>
-        <span class="linux-window-title">devesh@portfolio: ~</span>
-      </div>
-      <div class="linux-terminal">
-        <p class="linux-system">Ubuntu 24.04 LTS · tty1 · portfolio session</p>
-        <p class="intro-hint">Tap anywhere or press <kbd>Enter</kbd> to skip</p>
-        <p class="sr-only">Devesh Chowdary Chalasani is a Cloud, DevOps, and Site Reliability engineer focused on Azure, AWS, Terraform, containers, automation, observability, and reliable delivery. He is based in Mississauga and open to roles across Canada.</p>
-        <div class="boot-output" id="boot-output" aria-hidden="true"></div>
-        <div class="boot-footer" aria-hidden="true">
-          <span id="boot-status">Starting session</span>
-          <span class="boot-track"><span class="boot-progress" id="boot-progress"></span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="nav-shell">
     <nav aria-label="Portfolio sections">
-      <div class="nav-status"><span class="status-dot" aria-hidden="true"></span><span class="status-long">Open to work · available immediately</span><span class="status-short">Open to work</span></div>
+      <a class="nav-brand" href="#main"><span class="status-dot" title="Open to work" aria-hidden="true"></span><strong class="brand-mark"><span>devesh</span>:~$<i class="brand-caret" aria-hidden="true"></i></strong><span class="nav-status">Open to work</span></a>
       <div class="nav-links">
-        <a class="nav-text keep-mobile" href="#work">Work</a>
         <a class="nav-text" href="#experience">Experience</a>
+        <a class="nav-text keep-mobile" href="#work">Work</a>
         <a class="nav-text" href="#skills">Stack</a>
         <a class="nav-text" href="#credentials">Credentials</a>
         <a class="nav-text" href="#contact">Contact</a>
-        <a class="nav-icon" href="https://github.com/dev-95" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.16 1.18A10.93 10.93 0 0 1 12 6.09c.98 0 1.95.13 2.87.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.72 5.39-5.3 5.68.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
-        <a class="nav-icon" href="https://linkedin.com/in/devesh-chalasani" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.35 7.9H1.7V19.6h3.65V7.9ZM3.53 2.08a2.12 2.12 0 1 0 0 4.24 2.12 2.12 0 0 0 0-4.24ZM12.17 7.9H8.68V19.6h3.64v-5.79c0-1.53.29-3.01 2.19-3.01 1.87 0 1.89 1.75 1.89 3.11v5.69h3.65v-6.41c0-3.15-.68-5.58-4.36-5.58-1.76 0-2.95.97-3.43 1.89h-.05V7.9h-.04Z"/></svg></a>
+        <a class="nav-icon" href="https://github.com/dev-95" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.16 1.18A10.93 10.93 0 0 1 12 6.09c.98 0 1.95.13 2.87.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.72 5.39-5.3 5.68.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+        <a class="nav-icon" href="https://linkedin.com/in/devesh-chalasani" rel="noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.35 7.9H1.7V19.6h3.65V7.9ZM3.53 2.08a2.12 2.12 0 1 0 0 4.24 2.12 2.12 0 0 0 0-4.24ZM12.17 7.9H8.68V19.6h3.64v-5.79c0-1.53.29-3.01 2.19-3.01 1.87 0 1.89 1.75 1.89 3.11v5.69h3.65v-6.41c0-3.15-.68-5.58-4.36-5.58-1.76 0-2.95.97-3.43 1.89h-.05V7.9h-.04Z"/></svg></a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="true" title="Switch theme">
           <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
@@ -469,56 +591,59 @@
       </div>
     </nav>
     <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <div class="sys-strip" aria-label="Status">
+    <div class="sys-inner">
+      <span class="sys-steps">~/$ <span class="sr-only">build, fix, ship, operate</span><span class="step-text" aria-hidden="true">build</span><i class="role-caret" aria-hidden="true"></i></span>
+      <span class="sys-live"><i class="live-dot" aria-hidden="true"></i>Open to work · <span class="sys-time">LIVE <time id="live-clock">--:--:--</time> Mississauga</span></span>
+    </div>
+  </div>
   </div>
 
   <main id="main">
     <header class="hero">
-      <p class="identity">Cloud / DevOps / SRE · Mississauga, Ontario</p>
-      <h1>Devesh Chalasani</h1>
+      <div class="hero-grid">
+      <div class="hero-main">
+      <h1>Hi, I’m <span class="accent-name">Devesh</span>.</h1>
+      <p class="role-line"><span class="sr-only">Cloud Engineer, DevOps Engineer, Platform Engineer, Site Reliability Engineer</span><span class="role-text" aria-hidden="true">Cloud Engineer</span><span class="role-caret" aria-hidden="true"></span></p>
       <p class="hero-subhead">I build cloud infrastructure teams can trust.</p>
-      <p class="hero-copy">Open-source AWS cost and security tooling, a self-service Kubernetes platform with measured rollout safety, and an LLM serving platform load tested on EKS. <strong>Terraform, containers, CI/CD, and practical observability</strong>, with the numbers and the limits shown on every project.</p>
-      <ul class="hero-facts" aria-label="Availability">
-        <li><span>Based in</span><strong>Mississauga, Ontario</strong></li>
-        <li><span>Work authorization</span><strong>Canadian open work permit</strong></li>
-        <li><span>Sponsorship</span><strong>Not required</strong></li>
-        <li><span>Availability</span><strong>Immediately · open to relocation across Canada</strong></li>
-      </ul>
+      <p class="hero-copy">I’m the engineer teams rely on when infrastructure has to be safe, repeatable, and easy to see into. I work with <strong>Terraform, Kubernetes, CI/CD and observability across AWS and Azure</strong>, and I treat cost, access and recovery as part of the build, not an afterthought.</p>
+      <ul class="hero-certs" aria-label="Certifications"><li>AWS Certified</li><li>Azure Certified</li><li>Terraform Certified</li></ul>
       <div class="hero-actions">
         <a class="button" href="#work">Inspect the work</a>
         <a class="button secondary" href="#contact">Get in touch</a>
         <a class="button secondary" href="Devesh_Chowdary_Chalasani.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
-      <div class="hero-stats" aria-label="Project proof points">
-        <div class="proof-point"><strong>17 regions</strong><span>CloudTripwire daily sweep</span></div>
-        <div class="proof-point"><strong>1,217 → 0</strong><span>Golden Path rollout failures</span></div>
-        <div class="proof-point"><strong>5 certs</strong><span>Azure · AWS · Terraform</span></div>
       </div>
-      <figure class="hero-flow" id="hero-flow">
-        <figcaption>CloudTripwire kill switch</figcaption>
-        <ol class="flow">
-          <li class="alert"><span class="flow-label">Leaked-key event from AWS Health (simulated in testing)</span></li>
-          <li><span class="flow-label">Key deactivated</span></li>
-          <li><span class="flow-label">Anything launched in the last hour stopped</span></li>
-          <li><span class="flow-label">Activity report from CloudTrail, 20 minutes later</span></li>
-        </ol>
-        <p class="flow-measure">Simulated leaked-key test on a canary key: key disabled and instance stopped in <strong>19s</strong></p>
-      </figure>
+      <div class="hero-side">
+        <aside class="hero-term" aria-label="Work status, styled as a terminal">
+          <div class="linux-topbar" aria-hidden="true"><i></i><i></i><i></i><span class="linux-window-title">devesh@portfolio: ~</span></div>
+          <div class="term-body" id="term-body">
+            <div class="tl" data-cmd><span class="p">$ </span><span class="v">cat ~/status.conf</span></div>
+            <div class="tl"><span class="k">WORK_AUTH=</span><span class="v">"Canadian open work permit"</span></div>
+            <div class="tl"><span class="k">AVAILABLE=</span><span class="ok">"immediately"</span></div>
+            <div class="tl"><span class="k">LOCATION=</span><span class="v">"Mississauga, ON"</span></div>
+            <div class="tl"><span class="k">RELOCATION=</span><span class="v">"open, anywhere in Canada"</span></div>
+            <div class="tl" data-cmd><span class="p">$ </span><span class="v">./ready-to-start.sh</span></div>
+            <div class="tl"><span class="ok">[ OK ]</span> <span class="v">no sponsorship required · can start </span><span class="hi">now</span></div>
+          </div>
+        </aside>
+      </div>
+      </div>
+      <div class="tool-strip" aria-label="Tools used in these projects"><ul><li>AWS</li><li>Azure</li><li>Terraform</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>Kyverno</li><li>GitHub Actions</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>CloudFormation</li><li>Ansible</li><li>Python</li><li>Bash</li></ul><ul aria-hidden="true"><li>AWS</li><li>Azure</li><li>Terraform</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>Kyverno</li><li>GitHub Actions</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>CloudFormation</li><li>Ansible</li><li>Python</li><li>Bash</li></ul></div>
     </header>
 
     <section id="experience" aria-labelledby="experience-title">
       <div class="section-head">
-        <span class="section-index">Experience</span>
-        <div>
-          <h2 id="experience-title">Work-integrated learning and capstone.</h2>
-          <p>Both were part of my Lambton College program, not paid roles. Blue Current Technologies was a college-simulated company; the tools and the work were real.</p>
-        </div>
+        <p class="sec-label"><span>~/</span>experience<i aria-hidden="true"></i><em>Work history</em></p>
+        <h2 id="experience-title">Experience</h2>
       </div>
 
       <div class="academic-list">
         <article class="academic">
-          <h3>Blue Current Technologies</h3>
-          <p class="academic-context"><strong>Cloud and DevOps Engineer</strong> · Lambton College WIL project, simulated company · May to Aug 2025</p>
-          <p class="academic-summary">As the Cloud and DevOps engineer in a simulated Marine IoT company, I set Prometheus alert thresholds, built Grafana dashboards, wrote alert runbooks, and automated infrastructure with Terraform and Ansible.</p>
+          <div class="card-top"><span class="date-chip">May – Aug 2025</span></div>
+          <h3>Cloud and DevOps Engineer</h3>
+          <p class="academic-context"><strong>Blue Current Technologies</strong> · Lambton College WIL project</p>
+          <p class="academic-summary">On a Marine IoT platform, I set Prometheus alert thresholds, built Grafana dashboards, wrote alert runbooks, and automated infrastructure with Terraform and Ansible.</p>
           <aside class="project-meta">
             <dl>
               <div><dt>Focus</dt><dd>Operations, security, automation</dd></div>
@@ -531,8 +656,9 @@
         </article>
 
         <article class="academic">
-          <h3>Hybrid Cloud Banking SaaS</h3>
-          <p class="academic-context"><strong>Capstone team lead</strong> · Lambton College capstone · Jan to Apr 2025</p>
+          <div class="card-top"><span class="date-chip">Jan – Apr 2025</span></div>
+          <h3>Capstone Team Lead</h3>
+          <p class="academic-context"><strong>Hybrid Cloud Banking SaaS</strong> · Lambton College capstone</p>
           <p class="academic-summary">Team capstone on a hybrid-cloud banking platform. My work sat on the platform side: IAM and RBAC hardening, Prometheus and Grafana observability, CI/CD maintenance, and structured postmortems.</p>
           <aside class="project-meta">
             <dl>
@@ -549,24 +675,29 @@
 
     <section id="work" aria-labelledby="work-title">
       <div class="section-head">
-        <span class="section-index">Projects</span>
-        <div>
-          <h2 id="work-title">Built around real infrastructure decisions.</h2>
-          <p>Personal projects since graduating, covering cloud safety, platform engineering, and AI infrastructure. Each card lists what it proves and where it stops.</p>
-        </div>
+        <p class="sec-label"><span>~/</span>work<i aria-hidden="true"></i><em>3 flagship projects</em></p>
+        <h2 id="work-title">Projects</h2>
       </div>
 
-      <p class="process-note"><strong>How I build:</strong> with AI pair programming. Architecture decisions, safety rules, testing, and live verification are mine, and each repo keeps its decision log and failure write-ups in the open.</p>
 
       <div class="project-list">
         <article class="project" data-motif="radar">
           <div>
-            <span class="project-kicker">Detect · contain · undo<span class="project-date">Oct to Dec 2026</span></span>
+            <div class="card-top"><span class="date-chip">Oct – Dec 2026</span><span class="project-kicker">Detect · contain · undo</span></div>
             <h3>CloudTripwire</h3>
             <p>An open-source safety net that runs inside your own AWS account, installed with one CloudFormation click or as a Terraform module. A daily Lambda sweep finds idle resources across every region and prices each one. TTL tags warn, then stop expired test instances once enforce mode is on. A kill switch reacts to AWS Health leaked-key events by deactivating the key and stopping anything launched in the last hour. Twenty minutes later, a one-time EventBridge Scheduler job sends an activity report of every API call the key made, read from CloudTrail. Alerts go to Slack, email and Telegram. It stops things but never deletes them, and every action comes with a one-line undo.</p>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">CloudTrail</span><span class="tag">DynamoDB</span><span class="tag">IAM</span><span class="tag">CloudFormation</span><span class="tag">Terraform</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span>
             </div>
+            <p class="limit-note"><strong>Limits:</strong> Tested on my own AWS account, with the Health event simulated. No external users yet.</p>
+            <ol class="flow" aria-label="How it works">
+              <li><span class="flow-label">Daily sweep, 17 regions</span></li>
+              <li><span class="flow-label">Idle resources found and priced</span></li>
+              <li><span class="flow-label">Alerts to Slack, email, Telegram</span></li>
+              <li class="alert"><span class="flow-label">Leaked-key event (simulated)</span></li>
+              <li><span class="flow-label">Key disabled, launches stopped</span></li>
+              <li><span class="flow-label">Activity report 20 min later</span></li>
+            </ol>
           </div>
           <aside class="project-meta">
             <dl>
@@ -574,28 +705,33 @@
               <div><dt>Kill switch</dt><dd>Simulated leak: canary key disabled + instance stopped in 19s</dd></div>
               <div><dt>Install</dt><dd>One click · 8 regions · keyless OIDC releases</dd></div>
               <div><dt>Tests</dt><dd>331 tests · release v0.2.0</dd></div>
-              <div class="limit"><dt>Limits</dt><dd>Tested on my own AWS account, with the Health event simulated. No external users yet.</dd></div>
             </dl>
-            <a class="project-link" href="https://github.com/dev-95/cloudtripwire" target="_blank" rel="noreferrer">Review repository
+            <a class="project-link" href="https://github.com/dev-95/cloudtripwire" rel="noreferrer">Review repository
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
+              <figure class="shot">
+                <button class="shot-open" type="button" aria-label="Enlarge screenshot"><img src="img/cloudtripwire-killswitch-email.webp" width="1280" height="399" loading="lazy" decoding="async" alt="Kill switch alert email from the Nov 19 canary test: key ****RPKZ deactivated, instance stopped in ca-central-1, with undo commands and next steps." /></button>
+                <figcaption>The real alert email from the Nov 19 canary test (Health event simulated): <strong>key deactivated, instance stopped</strong>, undo commands included.</figcaption>
+              </figure>
+          
           </aside>
-          <ol class="flow" aria-label="How it works">
-            <li><span class="flow-label">Daily Lambda sweep, 17 regions</span></li>
-            <li><span class="flow-label">6 detectors find idle resources</span></li>
-            <li><span class="flow-label">Each one priced per month</span></li>
-            <li class="alert"><span class="flow-label">Alerts to Slack, email and Telegram</span></li>
-          </ol>
         </article>
 
         <article class="project" data-motif="path">
           <div>
-            <span class="project-kicker">Onboard · promote · guard<span class="project-date">Dec 2026</span></span>
+            <div class="card-top"><span class="date-chip">Dec 2026</span><span class="project-kicker">Onboard · promote · guard</span></div>
             <h3>Golden Path</h3>
             <p>A small self-service internal developer platform on Kubernetes. An app team runs one command and opens one pull request, and the app is live in dev with safe defaults from a shared Helm chart. Argo CD deploys from Git, image versions reach stage and prod only through promotion pull requests, and a rollback is a git revert. Seven Kyverno policies are checked in CI on every rendered manifest and again at admission in the cluster, and main is protected by a GitHub ruleset whose only bypass is the dev deploy job's key. The first release after protecting main dropped requests while every check was green; a shutdown delay in the shared chart took failed requests from 1,217 to 0 under steady load.</p>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">Kubernetes</span><span class="tag">Argo CD</span><span class="tag">GitOps</span><span class="tag">Helm</span><span class="tag">Kyverno</span><span class="tag">GitHub Actions</span><span class="tag">GHCR</span><span class="tag">k3d</span><span class="tag">Python</span><span class="tag">Bash</span>
             </div>
+            <p class="limit-note"><strong>Limits:</strong> Runs locally on k3d with no real users. Metrics, alerts, and secrets management are the next layer.</p>
+            <ol class="flow" aria-label="How it works">
+              <li><span class="flow-label">One command and one pull request</span></li>
+              <li><span class="flow-label">Argo CD deploys from Git</span></li>
+              <li><span class="flow-label">Live in dev in 12 min</span></li>
+              <li><span class="flow-label">Promotion pull requests take the image to stage and prod</span></li>
+            </ol>
           </div>
           <aside class="project-meta">
             <dl>
@@ -603,57 +739,56 @@
               <div><dt>Guardrails</dt><dd>7 policies · CI and admission</dd></div>
               <div><dt>Rollouts</dt><dd>0 failed of 18,703 requests (was 1,217)</dd></div>
               <div><dt>Release</dt><dd>v0.1.0 · runs locally at $0</dd></div>
-              <div class="limit"><dt>Limits</dt><dd>Runs locally on k3d with no real users. Metrics, alerts, and secrets management are the next layer.</dd></div>
             </dl>
-            <a class="project-link" href="https://github.com/dev-95/golden-path" target="_blank" rel="noreferrer">Review repository
+            <a class="project-link" href="https://github.com/dev-95/golden-path" rel="noreferrer">Review repository
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
+              <figure class="shot">
+                <button class="shot-open" type="button" aria-label="Enlarge screenshot"><img src="img/golden-path-argocd.webp" width="1400" height="676" loading="lazy" decoding="async" alt="Argo CD after onboarding worker-dev: hello-api in dev, stage and prod, plus Kyverno, policies and the platform apps, all Synced and Healthy." /></button>
+                <figcaption>Argo CD right after a second app (worker-dev) was onboarded: <strong>hello-api in dev, stage and prod</strong>, Kyverno and its policies, all Synced and Healthy.</figcaption>
+              </figure>
           </aside>
-          <ol class="flow" aria-label="How it works">
-            <li><span class="flow-label">One command and one pull request</span></li>
-            <li><span class="flow-label">Argo CD deploys from Git</span></li>
-            <li><span class="flow-label">Live in dev in 12 min</span></li>
-            <li><span class="flow-label">Promotion pull requests take the image to stage and prod</span></li>
-          </ol>
         </article>
 
         <article class="project" data-motif="tokens">
           <div>
-            <span class="project-kicker">Provision · scale · observe<span class="project-date">Oct 2026</span></span>
+            <div class="card-top"><span class="date-chip">Oct 2026</span><span class="project-kicker">Provision · scale · observe</span></div>
             <h3>LLM Serving Platform on AWS EKS</h3>
             <p>Open-source LLM (Qwen2.5-1.5B on llama.cpp) served on Kubernetes with autoscaling and observability, provisioned entirely with Terraform and Helm. A 10-minute k6 load test scaled the HPA from 1 to 3 pods across 3 nodes with 0 failed requests out of 202, peaking at 29.4 tokens/sec cluster-wide (p95 latency 25.13s, CPU-only inference). Prometheus and Grafana tracked tokens/sec, request queueing, pod count, CPU and memory. Stack was fully destroyed afterwards and cleanup verified.</p>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">AWS EKS</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">llama.cpp</span><span class="tag">HPA</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">k6</span>
             </div>
+            <p class="limit-note"><strong>Limits:</strong> A completed, measured experiment. The cluster was torn down after testing; it is not a running service.</p>
+            <ol class="flow" aria-label="How it works">
+              <li><span class="flow-label">10-minute k6 load test</span></li>
+              <li><span class="flow-label">HPA scales 1 to 3 pods</span></li>
+              <li><span class="flow-label">Spread across 3 nodes</span></li>
+              <li><span class="flow-label">0 of 202 requests failed</span></li>
+            </ol>
           </div>
           <aside class="project-meta">
             <dl>
               <div><dt>Load test</dt><dd>10-min k6 · 0 of 202 requests failed</dd></div>
               <div><dt>Scaling</dt><dd>HPA 1 → 3 pods across 3 nodes</dd></div>
               <div><dt>Throughput</dt><dd>29.4 tokens/sec peak · p95 25.13s · CPU-only</dd></div>
-              <div class="limit"><dt>Limits</dt><dd>A completed, measured experiment. The cluster was torn down after testing; it is not a running service.</dd></div>
             </dl>
-            <a class="project-link" href="https://github.com/dev-95/llm-serving-eks" target="_blank" rel="noreferrer">Review repository
+            <a class="project-link" href="https://github.com/dev-95/llm-serving-eks" rel="noreferrer">Review repository
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
+              <figure class="shot">
+                <button class="shot-open" type="button" aria-label="Enlarge screenshot"><img src="img/eks-grafana.webp" width="1400" height="629" loading="lazy" decoding="async" alt="Grafana during the k6 load test: available pods follow the HPA desired count from 1 to 3." /></button>
+                <figcaption>Grafana during the 10-minute k6 run: <strong>available pods follow the HPA from 1 to 3</strong> as load arrives.</figcaption>
+              </figure>
           </aside>
-          <ol class="flow" aria-label="How it works">
-            <li><span class="flow-label">10-minute k6 load test</span></li>
-            <li><span class="flow-label">HPA scales 1 to 3 pods</span></li>
-            <li><span class="flow-label">Spread across 3 nodes</span></li>
-            <li><span class="flow-label">0 of 202 requests failed</span></li>
-          </ol>
         </article>
       </div>
-      <p class="earlier-work"><strong>Earlier work:</strong> <a href="https://github.com/dev-95/multi-market-etf-tracker-cloud-native-devops-showcase" target="_blank" rel="noreferrer">Multi-Market ETF Tracker</a>, a Flask service tracking 7 global indexes, deployed to Azure App Service with Terraform, GitHub Actions, and Prometheus and Grafana alerting. The Azure deployment has since been torn down, so the repo is the record. <a href="https://github.com/dev-95/azure-multi-region-infrastructure-deployment-with-terraform" target="_blank" rel="noreferrer">Azure infrastructure with Terraform</a>, a first Terraform project with a VNet, NSG rules, and an Ubuntu VM provisioned by Bash.</p>
+      <p class="earlier-work"><strong>Earlier work:</strong> <a href="https://github.com/dev-95/multi-market-etf-tracker-cloud-native-devops-showcase" rel="noreferrer">Multi-Market ETF Tracker</a>, a Flask service tracking 7 global indexes, deployed to Azure App Service with Terraform, GitHub Actions, and Prometheus and Grafana alerting. The Azure deployment has since been torn down, so the repo is the record. <a href="https://github.com/dev-95/azure-multi-region-infrastructure-deployment-with-terraform" rel="noreferrer">Azure infrastructure with Terraform</a>, a first Terraform project with a VNet, NSG rules, and an Ubuntu VM provisioned by Bash.</p>
     </section>
 
     <section id="skills" aria-labelledby="skills-title">
       <div class="section-head">
-        <span class="section-index">Working stack</span>
-        <div>
-          <h2 id="skills-title">Tools connected to outcomes, not a keyword wall.</h2>
-        </div>
+        <p class="sec-label"><span>~/</span>stack<i aria-hidden="true"></i><em>Used in the projects</em></p>
+        <h2 id="skills-title">Working stack</h2>
       </div>
       <div class="skills-layout">
         <aside class="skills-note">
@@ -664,54 +799,52 @@
           <div class="skill-row"><h3>Infrastructure</h3><div><p>Terraform, CloudFormation, Ansible, Linux / Ubuntu, Bash, PowerShell</p><p class="skill-evidence">CloudTripwire ships as both a CloudFormation stack and a Terraform module; the EKS stack was built and destroyed with Terraform</p></div></div>
           <div class="skill-row"><h3>Containers</h3><div><p>Docker, Kubernetes, Helm</p><p class="skill-evidence">HPA scaled an LLM server from 1 to 3 pods across 3 EKS nodes; Golden Path apps share one Helm chart</p></div></div>
           <div class="skill-row"><h3>Delivery</h3><div><p>GitHub Actions, Azure DevOps, GitLab CI, Jenkins, Argo CD, Flux CD</p><p class="skill-evidence">Argo CD deploys Golden Path from Git; CloudTripwire releases publish through keyless OIDC</p></div></div>
-          <div class="skill-row"><h3>Observability</h3><div><p>Prometheus, Grafana, Splunk, ELK Stack, Dynatrace</p><p class="skill-evidence">Prometheus and Grafana tracked tokens/sec, request queueing, and pod count during the EKS load test</p></div></div>
-          <div class="skill-row"><h3>Automation</h3><p>Python, Bash, PowerShell, Git</p></div>
+          <div class="skill-row"><h3>Observability</h3><div><p>Prometheus, Grafana, CloudWatch</p><p class="skill-evidence">Prometheus and Grafana tracked tokens/sec, request queueing, and pod count during the EKS load test</p><p class="skill-also">Also familiar: Splunk, ELK Stack, Dynatrace</p></div></div>
+          <div class="skill-row"><h3>Automation</h3><div><p>Python, Bash, PowerShell, Git</p><p class="skill-evidence">CloudTripwire's Lambdas are Python, covered by 331 tests; Golden Path onboards a new app with one command</p></div></div>
         </div>
       </div>
     </section>
 
     <section id="credentials" aria-labelledby="credentials-title">
       <div class="section-head">
-        <span class="section-index">Credentials</span>
-        <div>
-          <h2 id="credentials-title">Five certifications across cloud, infrastructure, and AI.</h2>
-        </div>
+        <p class="sec-label"><span>~/</span>credentials<i aria-hidden="true"></i><em>Verifiable</em></p>
+        <h2 id="credentials-title">Credentials</h2>
       </div>
       <div class="credentials">
-        <article class="credential"><span class="issuer">Microsoft</span><h3>Azure Administrator Associate</h3><span class="date">AZ-104 · MAY 2026</span><a class="verify" href="https://learn.microsoft.com/api/credentials/share/en-us/DeveshChowdaryChalasani-6868/7A252D3678B76888?sharingId=B6DA8DEA78079974" target="_blank" rel="noreferrer">Verify on Microsoft Learn</a></article>
-        <article class="credential"><span class="issuer">HashiCorp</span><h3>Terraform Associate</h3><span class="date">004 · JUN 2026</span><a class="verify" href="https://www.credly.com/badges/b92664f2-259b-48d1-a8f2-1d017ed0b648/public_url" target="_blank" rel="noreferrer">Verify on Credly</a></article>
-        <article class="credential"><span class="issuer">Amazon Web Services</span><h3>AWS Certified Cloud Practitioner</h3><span class="date">CLF-C02 · NOV 2026</span><a class="verify" href="https://www.credly.com/badges/97c53205-fded-4394-83ff-98267d5d42a7/public_url" target="_blank" rel="noreferrer">Verify on Credly</a></article>
-        <article class="credential"><span class="issuer">Amazon Web Services</span><h3>AWS Certified AI Practitioner</h3><span class="date">AIF-C01 · SEP 2026</span><a class="verify" href="https://www.credly.com/badges/1a86a4d6-329d-4132-a420-ae4dc42a1d2a/public_url" target="_blank" rel="noreferrer">Verify on Credly</a></article>
-        <article class="credential"><span class="issuer">Microsoft</span><h3>Azure Fundamentals</h3><span class="date">AZ-900 · SEP 2025</span><a class="verify" href="https://learn.microsoft.com/api/credentials/share/en-us/DeveshChowdaryChalasani-6868/A87C53940B232468?sharingId=B6DA8DEA78079974" target="_blank" rel="noreferrer">Verify on Microsoft Learn</a></article>
+        <article class="credential"><span class="issuer">Microsoft</span><h3>Azure Administrator Associate</h3><span class="date">AZ-104 · MAY 2026</span><a class="verify" href="https://learn.microsoft.com/api/credentials/share/en-us/DeveshChowdaryChalasani-6868/7A252D3678B76888?sharingId=B6DA8DEA78079974" rel="noreferrer">Verify on Microsoft Learn</a></article>
+        <article class="credential"><span class="issuer">HashiCorp</span><h3>Terraform Associate</h3><span class="date">004 · JUN 2026</span><a class="verify" href="https://www.credly.com/badges/b92664f2-259b-48d1-a8f2-1d017ed0b648/public_url" rel="noreferrer">Verify on Credly</a></article>
+        <article class="credential"><span class="issuer">Amazon Web Services</span><h3>AWS Certified Cloud Practitioner</h3><span class="date">CLF-C02 · NOV 2026</span><a class="verify" href="https://www.credly.com/badges/97c53205-fded-4394-83ff-98267d5d42a7/public_url" rel="noreferrer">Verify on Credly</a></article>
+        <article class="credential"><span class="issuer">Amazon Web Services</span><h3>AWS Certified AI Practitioner</h3><span class="date">AIF-C01 · SEP 2026</span><a class="verify" href="https://www.credly.com/badges/1a86a4d6-329d-4132-a420-ae4dc42a1d2a/public_url" rel="noreferrer">Verify on Credly</a></article>
+        <article class="credential"><span class="issuer">Microsoft</span><h3>Azure Fundamentals</h3><span class="date">AZ-900 · SEP 2025</span><a class="verify" href="https://learn.microsoft.com/api/credentials/share/en-us/DeveshChowdaryChalasani-6868/A87C53940B232468?sharingId=B6DA8DEA78079974" rel="noreferrer">Verify on Microsoft Learn</a></article>
       </div>
-    </section>
-
-    <section aria-labelledby="about-title">
-      <div class="section-head">
-        <span class="section-index">Background</span>
-        <div><h2 id="about-title">Engineering perspective shaped by networks, cloud, and systems.</h2></div>
+      <div class="section-head sub-head">
+        <p class="sec-label"><span>~/</span>background<i aria-hidden="true"></i><em>Education</em></p>
+        <h2 id="about-title">Background</h2>
       </div>
       <div class="story-grid">
-        <p>I moved from electronics and communications into modern networks and cloud computing, bringing a systems mindset to platform work. I focus on roles where automation, infrastructure, and reliability meet.</p>
+        <p>Electronics taught me how systems behave up close; cloud taught me how they behave at scale. I came to infrastructure through networking, and I still think in paths, failure points, and what happens when a link drops.</p>
         <div class="education">
           <article class="edu-item"><span>2024 – 2025 · MISSISSAUGA, ON</span><h3>Postgraduate Diploma, Modern Networks &amp; Cloud Computing</h3><p>Lambton College</p></article>
           <article class="edu-item"><span>2019 – 2023 · INDIA</span><h3>Bachelor of Technology, Electronics &amp; Communications Engineering</h3><p>Gudlavalleru Engineering College</p></article>
-          <p class="edu-note">Co-authored paper: <a href="https://ijnrd.org/papers/IJNRD2304284.pdf" target="_blank" rel="noreferrer">Ultra-low power approximate multipliers</a> (IJNRD, 2023)</p>
+          <p class="edu-note">Co-authored paper: <a href="https://ijnrd.org/papers/IJNRD2304284.pdf" rel="noreferrer">Ultra-low power approximate multipliers</a> (IJNRD, 2023)</p>
         </div>
       </div>
     </section>
 
+
     <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="contact-body">
+      <p class="sec-label"><span>~/</span>contact<i aria-hidden="true"></i><em>Open to roles</em></p>
       <h2 id="contact-title">Hiring for cloud or DevOps? Let’s talk.</h2>
       <p>Open to full-time Cloud, DevOps, SRE, and Platform Engineering roles across Canada. Mississauga based, available to start immediately.</p>
       <div class="contact-actions">
         <a class="button" href="mailto:deveshchalasaniin@gmail.com" aria-label="Email Devesh at deveshchalasaniin@gmail.com" title="Email Devesh">
           <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span>
         </a>
-        <a class="button secondary" href="https://github.com/dev-95" target="_blank" rel="noreferrer" aria-label="View Devesh's GitHub profile" title="GitHub">
+        <a class="button secondary" href="https://github.com/dev-95" rel="noreferrer" aria-label="View Devesh's GitHub profile" title="GitHub">
           <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.16 1.18A10.93 10.93 0 0 1 12 6.09c.98 0 1.95.13 2.87.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.72 5.39-5.3 5.68.42.36.79 1.07.79 2.16v3.25c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg><span>GitHub</span>
         </a>
-        <a class="button secondary" href="https://linkedin.com/in/devesh-chalasani" target="_blank" rel="noreferrer" aria-label="View Devesh's LinkedIn profile" title="LinkedIn">
+        <a class="button secondary" href="https://linkedin.com/in/devesh-chalasani" rel="noreferrer" aria-label="View Devesh's LinkedIn profile" title="LinkedIn">
           <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.35 7.9H1.7V19.6h3.65V7.9ZM3.53 2.08a2.12 2.12 0 1 0 0 4.24 2.12 2.12 0 0 0 0-4.24ZM12.17 7.9H8.68V19.6h3.64v-5.79c0-1.53.29-3.01 2.19-3.01 1.87 0 1.89 1.75 1.89 3.11v5.69h3.65v-6.41c0-3.15-.68-5.58-4.36-5.58-1.76 0-2.95.97-3.43 1.89h-.05V7.9h-.04Z"/></svg><span>LinkedIn</span>
         </a>
         <a class="button secondary" href="Devesh_Chowdary_Chalasani.pdf" target="_blank" rel="noopener" aria-label="Open Devesh's resume (PDF)" title="Resume">
@@ -719,115 +852,100 @@
         </a>
       </div>
       <p class="contact-note">deveshchalasaniin@gmail.com · Open work permit · No employer sponsorship required · Open to relocation</p>
-    </section>
-
+      </div>
     <footer>
-      <span>Devesh Chowdary Chalasani</span>
+      <span>Devesh</span>
       <span>Cloud · Automation · Reliability</span>
     </footer>
+    </section>
   </main>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+    <img id="lightbox-img" alt="" />
+    <p><span id="lightbox-cap"></span><button type="button" id="lightbox-close">Close</button></p>
+  </dialog>
   <script>
     (function () {
-      var intro = document.getElementById('linux-intro');
-      var output = document.getElementById('boot-output');
-      var progress = document.getElementById('boot-progress');
-      var status = document.getElementById('boot-status');
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var closed = false;
-      var timers = [];
-      var lines = [
-        { prefix: 'devesh@linux:~$ ', value: 'cat ~/profile.conf', valueClass: 'boot-command' },
-        { prefix: '', value: 'ROLE="Cloud / DevOps / SRE Engineer"', valueClass: '' },
-        { prefix: '', value: 'STACK="Azure · AWS · Terraform · Kubernetes"', valueClass: 'boot-success' },
-        { prefix: '', value: '[  OK  ] Opening portfolio...', valueClass: 'boot-greeting' }
-      ];
+      // Live clock (Toronto time), rotating role line, and the build/test/ship/operate ticker
+      var clock = document.getElementById('live-clock');
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      function tick() { if (clock) clock.textContent = fmt.format(new Date()); }
+      tick(); setInterval(tick, 1000);
 
-      function later(fn, delay) {
-        var id = window.setTimeout(fn, delay);
-        timers.push(id);
-      }
-
-      function addCursor(line) {
-        var cursor = document.createElement('span');
-        cursor.className = 'typing-cursor';
-        cursor.setAttribute('aria-hidden', 'true');
-        line.appendChild(cursor);
-        return cursor;
-      }
-
-      function renderLine(index, instant) {
-        if (closed || index >= lines.length) {
-          if (!closed) finishSequence();
-          return;
-        }
-        var item = lines[index];
-        var line = document.createElement('div');
-        line.className = 'boot-line';
-        var prefix = document.createElement('span');
-        prefix.className = 'boot-prompt';
-        prefix.textContent = item.prefix;
-        var value = document.createElement('span');
-        value.className = item.valueClass;
-        line.appendChild(prefix);
-        line.appendChild(value);
-        output.appendChild(line);
-        var cursor = addCursor(line);
-
-        function complete() {
-          cursor.remove();
-          progress.style.width = Math.round(((index + 1) / lines.length) * 100) + '%';
-          status.textContent = index < lines.length - 1 ? 'Running startup script' : 'Session ready';
-          later(function () { renderLine(index + 1, instant); }, instant ? 40 : 150);
-        }
-
-        if (instant) {
-          value.textContent = item.value;
-          complete();
-          return;
-        }
-
-        var character = 0;
-        function typeNext() {
-          if (closed) return;
-          value.textContent = item.value.slice(0, character + 1);
-          character += 1;
-          if (character < item.value.length) {
-            later(typeNext, item.prefix ? 20 : 10);
-          } else {
-            complete();
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      function typer(el, words, pause) {
+        if (!el) return;
+        var wi = 0, ci = words[0].length, del = false;
+        (function type() {
+          var word = words[wi];
+          if (!del) {
+            if (ci < word.length) { el.textContent = word.slice(0, ++ci); return setTimeout(type, 80); }
+            del = true; return setTimeout(type, pause);
           }
+          if (ci > 0) { el.textContent = word.slice(0, --ci); return setTimeout(type, 40); }
+          del = false; wi = (wi + 1) % words.length; setTimeout(type, 250);
+        })();
+      }
+      typer(document.querySelector('.step-text'), ['build', 'fix', 'ship', 'operate'], 1200);
+      var el = document.querySelector('.role-text');
+      if (!el) return;
+      var roles = ['Cloud Engineer', 'DevOps Engineer', 'Platform Engineer', 'Site Reliability Engineer'], ri = 0, ci = roles[0].length, del = false;
+      function type() {
+        var word = roles[ri];
+        if (!del) {
+          if (ci < word.length) { el.textContent = word.slice(0, ++ci); return setTimeout(type, 70); }
+          del = true; return setTimeout(type, 1800);
         }
-        later(typeNext, 70);
+        if (ci > 0) { el.textContent = word.slice(0, --ci); return setTimeout(type, 35); }
+        del = false; ri = (ri + 1) % roles.length; setTimeout(type, 250);
       }
+      setTimeout(type, 1800);
+    })();
 
-      function finishSequence() {
-        later(closeIntro, reduceMotion ? 300 : 400);
-      }
 
-      function closeIntro() {
-        if (closed) return;
-        closed = true;
-        timers.forEach(function (id) { window.clearTimeout(id); });
-        intro.classList.add('is-exiting');
-        document.body.classList.remove('intro-active');
-        later(function () {
-          intro.remove();
-        }, reduceMotion ? 0 : 540);
-        document.dispatchEvent(new CustomEvent('portfolio:ready'));
-      }
 
-      document.addEventListener('keydown', function (event) {
-        if (!closed && (event.key === 'Escape' || event.key === 'Enter')) closeIntro();
+    (function () {
+      var box = document.getElementById('lightbox');
+      if (!box || !box.showModal) return;
+      var img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap');
+      document.querySelectorAll('.shot-open').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.querySelector('img');
+          img.src = src.currentSrc || src.src; img.alt = src.alt;
+          cap.textContent = btn.closest('figure').querySelector('figcaption').textContent;
+          box.showModal();
+        });
       });
-      intro.addEventListener('click', closeIntro);
-      var seen = false;
-      try {
-        // Show the intro once per visitor, ever; returning visitors go straight to the page.
-        seen = localStorage.getItem('introSeen') === '1';
-        localStorage.setItem('introSeen', '1');
-      } catch (e) {}
-      if (seen) { later(closeIntro, 0); } else { renderLine(0, reduceMotion); }
+      document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    })();
+
+    (function () {
+      // Terminal card: reveal the lines one by one, typing the commands. The content is in the HTML,
+      // so without JS or with reduced motion it simply shows in full.
+      var body = document.getElementById('term-body');
+      if (!body || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      var lines = Array.prototype.slice.call(body.querySelectorAll('.tl'));
+      body.classList.add('js-typing');
+      lines.forEach(function (l) { l.classList.add('wait'); });
+      var cursor = document.createElement('span');
+      cursor.className = 'typing-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      function show(n) {
+        if (n >= lines.length) { lines[lines.length - 1].appendChild(cursor); return; }
+        var line = lines[n];
+        line.classList.remove('wait');
+        line.appendChild(cursor);
+        if (!line.hasAttribute('data-cmd')) { setTimeout(function () { show(n + 1); }, 140); return; }
+        var target = line.querySelector('.v');
+        var text = target.textContent, i = 0;
+        target.textContent = '';
+        (function type() {
+          target.textContent = text.slice(0, ++i);
+          if (i < text.length) { setTimeout(type, 28); } else { setTimeout(function () { show(n + 1); }, 220); }
+        })();
+      }
+      setTimeout(function () { show(0); }, 250);
     })();
 
     (function () {
@@ -865,17 +983,18 @@
       var reveals = [], flows = [];
       if (motion) {
         document.documentElement.classList.add('motion');
-        reveals = document.querySelectorAll('main > section:not(#work):not(#experience), #work .section-head, #work .process-note, #work .earlier-work, #experience .section-head, .project, .academic');
+        var sheets = window.CSS && CSS.supports('animation-timeline: view()');
+        reveals = [] || document.querySelectorAll((sheets ? '' : 'main > section:not(#work):not(#experience), ') + '#work .section-head, #work .process-note, #work .earlier-work, #experience .section-head, .project, .academic');
         flows = document.querySelectorAll('.flow');
         each(reveals, function (el) { el.classList.add('reveal'); });
         each(flows, function (el) { el.classList.add('pending'); });
-        document.getElementById('hero-flow').classList.add('flow-waiting');
+        var hf = document.getElementById('hero-flow'); if (hf) hf.classList.add('flow-waiting');
       }
 
       // Send a dot from the first node to the last: 0.6s of travel per segment, then a 0.3s pause while
       // the node it reached pops in. Node centres are measured, so the same code runs the horizontal
       // desktop flow and the vertical mobile one.
-      var SEG = 600, POP = 300;
+      var SEG = 380, POP = 180;
       function arriveAt(i) { return i === 0 ? 0 : i * (SEG + POP) - POP; }
       function play(flow) {
         var items = flow.querySelectorAll('li');
@@ -921,14 +1040,26 @@
             flowObserver.unobserve(entry.target);
             play(entry.target);
           });
-        }, { threshold: 0.3 });
+        }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
         each(flows, function (el) { flowObserver.observe(el); });
       }
-      if (document.getElementById('linux-intro')) {
-        document.addEventListener('portfolio:ready', start, { once: true });
-      } else {
-        start();
-      }
+      start();
+    })();
+
+
+    (function () {
+      // Hero numbers count up once
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      document.querySelectorAll('.proof-point strong').forEach(function (el) {
+        var text = el.textContent, m = text.match(/[\d,]+/);
+        if (!m) return;
+        var end = parseInt(m[0].replace(/,/g, ''), 10), start = performance.now(), dur = 1100;
+        (function tick(now) {
+          var t = Math.min(1, (now - start) / dur), v = Math.round(end * (1 - Math.pow(1 - t, 3)));
+          el.textContent = text.replace(m[0], v.toLocaleString('en-US'));
+          if (t < 1) requestAnimationFrame(tick);
+        })(start);
+      });
     })();
   </script>
 </body>

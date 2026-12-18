@@ -170,6 +170,11 @@
     .project-kicker { color: var(--accent); font-size: .9375rem; font-weight: 600; }
     .project h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
     .project p { max-width: 68ch; margin: 1rem 0 1.25rem; }
+    .project p.project-lead { margin: .75rem 0 0; color: var(--ink); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+    .project p.project-lead + p { margin-top: .75rem; }
+    .proof { max-width: 68ch; margin: 0 0 1.25rem; padding-left: 1.1rem; font-size: .9375rem; line-height: 1.5; }
+    .proof li + li { margin-top: .3rem; }
+    .proof li::marker { color: var(--pa, var(--accent)); }
     .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
     .tag { padding: .15rem .5rem; border: 1px solid color-mix(in srgb, var(--muted) 60%, var(--rule)); border-radius: 4px; color: color-mix(in srgb, var(--ink) 90%, var(--muted)); font-size: .8125rem; }
     .project-meta dl { margin: 0; }
@@ -678,18 +683,26 @@
         <p class="sec-label"><span>~/</span>work<i aria-hidden="true"></i><em>3 flagship projects</em></p>
         <h2 id="work-title">Projects</h2>
       </div>
-
+      <p class="process-note">Built with AI pair-programming; architecture, testing, and operations are mine. Details in each repo.</p>
 
       <div class="project-list">
         <article class="project" data-motif="radar">
           <div>
             <div class="card-top"><span class="date-chip">Oct – Dec 2026</span><span class="project-kicker">Detect · contain · undo</span></div>
             <h3>CloudTripwire</h3>
-            <p>An open-source safety net that runs inside your own AWS account, installed with one CloudFormation click or as a Terraform module. A daily Lambda sweep finds idle resources across every region and prices each one. TTL tags warn, then stop expired test instances once enforce mode is on. A kill switch reacts to AWS Health leaked-key events by deactivating the key and stopping anything launched in the last hour. Twenty minutes later, a one-time EventBridge Scheduler job sends an activity report of every API call the key made, read from CloudTrail. Alerts go to Slack, email and Telegram. It stops things but never deletes them, and every action comes with a one-line undo.</p>
+            <p class="project-lead">A safety net that stops surprise AWS bills: it finds forgotten resources still charging you, stops test servers when their timer runs out, and shuts down a leaked access key before it can be abused.</p>
+            <p>It runs entirely inside your own AWS account, installed in one click (8 regions) or as a Terraform module. Every day it sweeps all 17 enabled regions for forgotten resources, like a NAT gateway billing about $32 a month after a tutorial, and reports each one with its monthly cost and the fix command. Tag a test instance with a time limit and it warns you, then stops it when time is up. If AWS reports your access key leaked, it deactivates the key, stops anything launched in the last hour, and sends a report about 20 minutes later showing what the key did. Alerts go to Slack, email, or Telegram, each with a one-line undo. It stops things but never deletes them, and it starts in observe-only mode.</p>
+            <ul class="proof" aria-label="Proof points">
+              <li>Daily sweep across 17 regions; one-click install in 8 regions, Terraform module for the rest</li>
+              <li>331 automated tests, run in about 15 seconds with AWS mocked</li>
+              <li>Least-privilege by design: one IAM role per function, no wildcard actions, CI blocks any delete permission</li>
+              <li>Runs inside the AWS free tier at normal scale, about 10 minutes of Lambda time a day</li>
+              <li>Open source, MIT licensed</li>
+            </ul>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">AWS Lambda</span><span class="tag">EventBridge</span><span class="tag">CloudTrail</span><span class="tag">DynamoDB</span><span class="tag">IAM</span><span class="tag">CloudFormation</span><span class="tag">Terraform</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span>
             </div>
-            <p class="limit-note"><strong>Limits:</strong> Tested on my own AWS account, with the Health event simulated. No external users yet.</p>
+            <p class="limit-note"><strong>Limits:</strong> Tested on my own AWS account, with the leaked-key event simulated. No external users yet.</p>
             <ol class="flow" aria-label="How it works">
               <li><span class="flow-label">Daily sweep, 17 regions</span></li>
               <li><span class="flow-label">Idle resources found and priced</span></li>
@@ -721,7 +734,15 @@
           <div>
             <div class="card-top"><span class="date-chip">Dec 2026</span><span class="project-kicker">Onboard · promote · guard</span></div>
             <h3>Golden Path</h3>
-            <p>A small self-service internal developer platform on Kubernetes. An app team runs one command and opens one pull request, and the app is live in dev with safe defaults from a shared Helm chart. Argo CD deploys from Git, image versions reach stage and prod only through promotion pull requests, and a rollback is a git revert. Seven Kyverno policies are checked in CI on every rendered manifest and again at admission in the cluster, and main is protected by a GitHub ruleset whose only bypass is the dev deploy job's key. The first release after protecting main dropped requests while every check was green; a shutdown delay in the shared chart took failed requests from 1,217 to 0 under steady load.</p>
+            <p class="project-lead">A self-service platform that lets an app team ship to Kubernetes with one command and one pull request, with safety checks built in, and no Kubernetes YAML to write.</p>
+            <p>In most companies, every team writes its own deployment files and waits on DevOps tickets, and risky settings reach production. Here, a team adds one folder with three lines of settings and opens one pull request, and their app is live in dev with safe defaults from a shared chart. Moving to stage and prod happens through reviewed pull requests, and a rollback is just undoing one. Seven safety policies check every change twice, once in CI and again inside the cluster, so even bypassing the pipeline gets blocked. It runs locally at zero cost.</p>
+            <ul class="proof" aria-label="Proof points">
+              <li>New app live in dev 12 minutes after one command, about 6 without a registry glitch</li>
+              <li>Whole platform running 4 minutes 23 seconds after starting from a fresh clone</li>
+              <li>Found and fixed a rollout bug: failed requests went from 1,217 to 0 across 18,703 requests</li>
+              <li>7 policies enforced in CI and at admission, covering root containers, latest tags, missing limits and probes</li>
+              <li>Main branch protected: direct pushes and failing merges were both tried and blocked</li>
+            </ul>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">Kubernetes</span><span class="tag">Argo CD</span><span class="tag">GitOps</span><span class="tag">Helm</span><span class="tag">Kyverno</span><span class="tag">GitHub Actions</span><span class="tag">GHCR</span><span class="tag">k3d</span><span class="tag">Python</span><span class="tag">Bash</span>
             </div>
@@ -754,7 +775,14 @@
           <div>
             <div class="card-top"><span class="date-chip">Oct 2026</span><span class="project-kicker">Provision · scale · observe</span></div>
             <h3>LLM Serving Platform on AWS EKS</h3>
-            <p>Open-source LLM (Qwen2.5-1.5B on llama.cpp) served on Kubernetes with autoscaling and observability, provisioned entirely with Terraform and Helm. A 10-minute k6 load test scaled the HPA from 1 to 3 pods across 3 nodes with 0 failed requests out of 202, peaking at 29.4 tokens/sec cluster-wide (p95 latency 25.13s, CPU-only inference). Prometheus and Grafana tracked tokens/sec, request queueing, pod count, CPU and memory. Stack was fully destroyed afterwards and cleanup verified.</p>
+            <p class="project-lead">I ran an open-source AI model on AWS Kubernetes, load-tested how it scales under traffic, then tore the whole thing down and verified the cleanup.</p>
+            <p>The full stack, network, cluster, and container registry, is provisioned with Terraform, and the model server is deployed with Helm. Under a 10-minute load test, the autoscaler grew the service from 1 to 3 copies, one on each node, while Prometheus and Grafana tracked speed, queueing, and CPU. The point was the serving platform, scaling and observability, not model speed, so the latency numbers are stated plainly. The stack cost about $0.45 an hour while running and was destroyed afterwards.</p>
+            <ul class="proof" aria-label="Proof points">
+              <li>202 requests in a 10-minute load test, 0 failed</li>
+              <li>Autoscaled 1 to 3 pods across 3 nodes in 2 availability zones</li>
+              <li>Peak throughput 29.4 tokens/sec cluster-wide; p95 latency 25.13s on CPU-only inference, stated honestly</li>
+              <li>All 46 cloud resources removed after the test and verified empty</li>
+            </ul>
             <div class="tags" aria-label="Technologies used">
               <span class="tag">AWS EKS</span><span class="tag">Terraform</span><span class="tag">Helm</span><span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">llama.cpp</span><span class="tag">HPA</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">k6</span>
             </div>
@@ -1006,7 +1034,16 @@
                    y: li.offsetTop + parseFloat(node.top) + parseFloat(node.height) / 2 };
         });
         var figure = flow.closest('.hero-flow');
-        function done() { if (figure) figure.classList.remove('flow-waiting'); }
+        var settled = false;
+        // Settle into the static, fully drawn timeline once the run ends, so no step is left
+        // depending on an animation's fill state. The timer is a backstop if onfinish never fires.
+        function done() {
+          if (settled) return;
+          settled = true;
+          if (figure) figure.classList.remove('flow-waiting');
+          flow.classList.remove('pending', 'playing');
+          var stray = flow.querySelector('.flow-dot'); if (stray) stray.remove();
+        }
         flow.classList.replace('pending', 'playing');
         var dot = document.createElement('span');
         dot.className = 'flow-dot';
@@ -1014,6 +1051,7 @@
         flow.appendChild(dot);
         if (!dot.animate) { dot.remove(); done(); return; }
         var total = arriveAt(points.length - 1);
+        setTimeout(done, total + 600);
         var frames = [];
         points.forEach(function (p, i) {
           var at = { transform: 'translate(' + (p.x - 4) + 'px, ' + (p.y - 4) + 'px)' };
@@ -1021,7 +1059,8 @@
           if (i > 0 && i < points.length - 1) frames.push(Object.assign({ offset: (arriveAt(i) + POP) / total }, at));
         });
         var run = dot.animate(frames, { duration: total, easing: 'linear', fill: 'forwards' });
-        run.onfinish = function () { dot.remove(); done(); };
+        // Let the last node finish popping in (.3s) before settling
+        run.onfinish = function () { dot.remove(); setTimeout(done, 350); };
       }
 
       function start() {

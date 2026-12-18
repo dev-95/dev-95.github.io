@@ -416,6 +416,8 @@
         var(--ground); }
     @media (max-width: 680px) { main > section { border-radius: 20px 20px 0 0; } }
     main > section { scroll-margin-top: 56px; }
+    /* #main starts right under the sticky header, so an offset taller than the header lands at the very top, same as first load */
+    #main { scroll-margin-top: 120px; }
     main > section.contact { border-top: 1px solid color-mix(in srgb, var(--accent) 32%, var(--rule)); }
 
     /* Stack effect (JS adds .stack): each layer sticks when its bottom reaches the screen, and the next one slides over it */
